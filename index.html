@@ -41,7 +41,7 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,100..900;1,100..900&family=Lilex:ital,wght@0,100..700;1,100..700&family=Zalando+Sans:ital,wght@0,200..900;1,200..900&family=Zen+Kaku+Gothic+New:wght@300;400;500;700;900&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=9">
+    <link rel="stylesheet" href="style.css?v=10">
 </head>
 
 <body>
@@ -76,13 +76,13 @@
                 <nav class="secondary-nav" style="margin-top: 3rem;">
                     <ul>
                         <li id="nav-about" onclick="showInfoPage('about', this)"><span>about</span></li>
+                        <li>
+                            <button type="button" id="nav-contact" aria-controls="contact-panel" aria-expanded="false"
+                                onclick="showContact()">contact</button>
+                        </li>
                         <li id="nav-storage"
                             onclick="if (!contactPanel.hidden) resetView(); window.open('https://www.dropbox.com/scl/fo/tm93hkizacectyi5hbg0d/AN2-7q8lWqt-tGEQoot_nbk?rlkey=ryn3dpnod07gkdtu4f7v2p2ms&dl=0', '_blank')">
                             <span>storage(stem data, wav)</span>
-                        </li>
-                        <li class="contact-nav-item">
-                            <button type="button" id="nav-contact" aria-controls="contact-panel" aria-expanded="false"
-                                onclick="showContact()">contact</button>
                         </li>
                     </ul>
                 </nav>

@@ -60,10 +60,6 @@ body {
     transform: translateY(0.08em);
 }
 
-.secondary-nav .contact-nav-item {
-    padding-top: 1lh;
-}
-
 .secondary-nav #nav-contact {
     appearance: none;
     padding: 0;
