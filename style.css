@@ -99,6 +99,11 @@ body.contact-open .column.right {
     font-weight: inherit;
 }
 
+.contact-panel strong {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+}
+
 .contact-panel h2 {
     margin: 2rem 0 0.75rem;
     font-size: 1.25rem;
