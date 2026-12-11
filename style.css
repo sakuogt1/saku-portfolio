@@ -95,6 +95,10 @@ body.contact-open .column.right {
     overflow-wrap: anywhere;
 }
 
+.contact-panel :is(h2, h3, strong) {
+    font-weight: inherit;
+}
+
 .contact-panel h2 {
     margin: 2rem 0 0.75rem;
     font-size: 1.25rem;
