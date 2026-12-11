@@ -67,13 +67,8 @@ body {
     border-bottom: 1px solid transparent;
     background: none;
     font: inherit;
+    color: inherit;
     cursor: pointer;
-}
-
-.secondary-nav #nav-contact:hover,
-.secondary-nav #nav-contact[aria-expanded="true"] {
-    color: #333;
-    border-bottom-color: currentColor;
 }
 
 body.contact-open .column.center,
@@ -207,13 +202,9 @@ body.contact-open .column.right {
 /* カテゴリーの基本スタイル（最初は少し薄くしておく） */
 /* style.css */
 /* style.css */
-.category-nav li,
-.secondary-nav #nav-contact {
+.category-nav li {
     font-size: 0.9rem;
     color: #909090;
-}
-
-.category-nav li {
     list-style: none;
     cursor: pointer;
     margin-bottom: 6px;
@@ -237,7 +228,8 @@ body.contact-open .column.right {
 
 /* 選択中（クリック後）の状態：ここだけ真っ黒にする */
 .category-nav li.active span,
-.secondary-nav li.active span {
+.secondary-nav li.active span,
+.secondary-nav #nav-contact[aria-expanded="true"] {
     color: #000 !important;
     border-bottom: 1px solid #000 !important;
 }
@@ -265,7 +257,8 @@ body.contact-open .column.right {
     border-bottom: 1px solid transparent;
 }
 
-.secondary-nav li:hover span {
+.secondary-nav li:hover span,
+.secondary-nav #nav-contact:hover {
     color: #a2a2a2;
     border-bottom: 1px solid #a2a2a2;
 }

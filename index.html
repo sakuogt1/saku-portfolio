@@ -41,7 +41,7 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,100..900;1,100..900&family=Lilex:ital,wght@0,100..700;1,100..700&family=Zalando+Sans:ital,wght@0,200..900;1,200..900&family=Zen+Kaku+Gothic+New:wght@300;400;500;700;900&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=12">
+    <link rel="stylesheet" href="style.css?v=13">
 </head>
 
 <body>
@@ -81,7 +81,7 @@
                                 onclick="showContact()">contact</button>
                         </li>
                         <li id="nav-storage"
-                            onclick="if (!contactPanel.hidden) resetView(); window.open('https://www.dropbox.com/scl/fo/tm93hkizacectyi5hbg0d/AN2-7q8lWqt-tGEQoot_nbk?rlkey=ryn3dpnod07gkdtu4f7v2p2ms&dl=0', '_blank')">
+                            onclick="if (!contactPanel.hidden || document.getElementById('nav-about').classList.contains('active')) resetView(); window.open('https://www.dropbox.com/scl/fo/tm93hkizacectyi5hbg0d/AN2-7q8lWqt-tGEQoot_nbk?rlkey=ryn3dpnod07gkdtu4f7v2p2ms&dl=0', '_blank')">
                             <span>storage(stem data, wav)</span>
                         </li>
                     </ul>
@@ -865,15 +865,7 @@
         }
 
         function filterWorksInternal(cat, element) {
-            const isAboutActive = document.querySelector('.secondary-nav li.active');
-
-            if (!isAboutActive) {
-                resetViewInternal();
-            } else {
-                currentActiveItem = null;
-                currentActiveTitle = null;
-                document.querySelectorAll('.category-nav li').forEach(li => li.classList.remove('related'));
-            }
+            resetViewInternal();
 
             document.querySelectorAll('.category-nav li').forEach(li => {
                 li.classList.remove('active');
