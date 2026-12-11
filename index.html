@@ -41,7 +41,7 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,100..900;1,100..900&family=Lilex:ital,wght@0,100..700;1,100..700&family=Zalando+Sans:ital,wght@0,200..900;1,200..900&family=Zen+Kaku+Gothic+New:wght@300;400;500;700;900&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=5">
+    <link rel="stylesheet" href="style.css?v=6">
 </head>
 
 <body>
@@ -77,7 +77,7 @@
                     <ul>
                         <li id="nav-about" onclick="showInfoPage('about', this)"><span>about</span></li>
                         <li id="nav-storage"
-                            onclick="window.open('https://www.dropbox.com/scl/fo/tm93hkizacectyi5hbg0d/AN2-7q8lWqt-tGEQoot_nbk?rlkey=ryn3dpnod07gkdtu4f7v2p2ms&dl=0', '_blank')">
+                            onclick="if (!contactPanel.hidden) resetView(); window.open('https://www.dropbox.com/scl/fo/tm93hkizacectyi5hbg0d/AN2-7q8lWqt-tGEQoot_nbk?rlkey=ryn3dpnod07gkdtu4f7v2p2ms&dl=0', '_blank')">
                             <span>storage(stem data, wav)</span>
                         </li>
                     </ul>
@@ -124,12 +124,91 @@
                         <path d="M0 18.75l7.437-13.5H24l-7.438 13.5H0z" />
                     </svg>Bandcamp
                 </a>
-                <p class="contact-email">sakuogt.music@gmail.com</p>
+                <button type="button" id="nav-contact" aria-controls="contact-panel" aria-expanded="false"
+                    onclick="showContact()">Contact</button>
             </div>
         </header>
 
         <main class="column center">
             <div id="work-list"></div>
+        </main>
+
+
+        <main class="column contact-panel" id="contact-panel" aria-labelledby="contact-title" hidden>
+            <article>
+                <h2 id="contact-title" tabindex="-1">作編曲等のご依頼について</h2>
+                <p>現在、個人・法人問わず音楽制作、mix, masteringのご依頼を受け付けております。</p>
+                <p><a href="mailto:sakuogt.music@gmail.com">sakuogt.music@gmail.com</a></p>
+                <p>メール・各種SNSのDMからご依頼いただく際は、下記の必要事項をご記載にご協力お願いいたします。</p>
+
+                <div class="contact-templates">
+                    <section>
+                        <h3>【楽曲制作用】</h3>
+                        <ul>
+                            <li>お名前／活動名：</li>
+                            <li>ご依頼内容：</li>
+                            <li>用途：</li>
+                            <li>希望する雰囲気・ジャンル：</li>
+                            <li>参考楽曲：</li>
+                            <li>希望納期：</li>
+                            <li>ご予算：</li>
+                            <li>その他ご要望：</li>
+                        </ul>
+                    </section>
+                    <section>
+                        <h3>【サウンドエンジニアリング用】</h3>
+                        <ul>
+                            <li>お名前／活動名：</li>
+                            <li>ご依頼内容：</li>
+                            <li>楽曲数：</li>
+                            <li>用途（コンピ、シングル、アルバム等）：</li>
+                            <li>データのフォーマット（CD用、配信用等）：</li>
+                            <li>希望納期：</li>
+                            <li>ご予算：</li>
+                            <li>音源データ：</li>
+                            <li>その他ご要望：</li>
+                        </ul>
+                    </section>
+                </div>
+                <p>詳細については、ご相談後にこちらから確認させていただきますので、是非お気軽にご相談ください。</p>
+
+                <h2>ご依頼料金について</h2>
+                <h3>《楽曲制作》</h3>
+                <p>作詞・作曲・編曲を含む楽曲制作を行います。<br>
+                    ボーカルを含む楽曲が多いですが、BGM、インスト楽曲なども対応可能です。また、dolby atmosや5.1をはじめとしたマルチチャンネルなどの特殊なものにも柔軟に対応できます。</p>
+                <p>〈過去の実績を元におおよその目安を記載いたします。〉</p>
+                <p><strong>フルコーラスの楽曲：¥50,000～¥150,000</strong></p>
+                <p>料金には、基本的に作詞・作曲・編曲が含まれます。<br>
+                    作曲のみ、編曲のみなどのご依頼をご希望の場合などは、メールやフォームにその旨をご記載のうえ、ご相談ください。</p>
+                <p>楽曲の編成・制作難易度・用途・納期などによって料金が変動する場合がございます。</p>
+
+                <h3>《REMIX制作》</h3>
+                <p>ご提供いただいた楽曲・ステムデータをもとに、リアレンジを行います。</p>
+                <p><strong>料金：50,000円～</strong></p>
+                <p>※上記はあくまで料金の目安となります。ご依頼内容を確認したうえで、正式なお見積りをご案内いたします。</p>
+
+                <h3>《mix》</h3>
+                <p>いただいたパラデータからmix、masteringを行い納品いたします。<br>
+                    制作にAbleton Liveをご使用されている場合に限り、プロジェクトファイルでのご提出が可能です。（私としてはこちらを推奨しております）</p>
+                <p><strong>1曲あたり：¥30,000</strong></p>
+                <p>こちらは楽曲構成、楽器構成などにより変動し得るため、目安としてお考えください。ご用意されているご予算に合わせて柔軟に対応したく考えております。</p>
+
+                <h3>《mastering》</h3>
+                <p>いただいた2mixデータからmasteringを行い、納品いたします。<br>
+                    コンピレーションアルバムなどにも対応しております</p>
+                <p><strong>1曲あたり：¥4,000（固定）</strong></p>
+                <p>こちらは固定金額としておりますので、あらかじめ曲数から合計金額をご確認いただけますと幸いです。</p>
+
+                <h2>《最短納期について》</h2>
+                <p>余裕のあるご依頼の場合は、2ヶ月程度いただけますとスムーズですが、お急ぎの場合は以下をご参照ください。</p>
+                <ul>
+                    <li>フルコーラス：着手から2週間〜1ヶ月程度</li>
+                    <li>remix制作：着手から1週間程度</li>
+                    <li>mix：1曲あたり着手から3日程度</li>
+                    <li>mastering：全曲着手から1日以内にお返し可能です。</li>
+                </ul>
+                <p>お気軽にご相談ください！<br>Saku</p>
+            </article>
         </main>
 
         <aside class="column right">
@@ -191,10 +270,12 @@
             const activeCatEl = document.querySelector('.category-nav li.active');
             const activeCat = activeCatEl ? (activeCatEl.dataset.cat || 'all') : 'all';
 
-            let viewType = 'list'; // 'list', 'work', 'info'
+            let viewType = 'list'; // 'list', 'work', 'info', 'contact'
             let detailId = null;
 
-            if (currentActiveTitle) {
+            if (!contactPanel.hidden) {
+                viewType = 'contact';
+            } else if (currentActiveTitle) {
                 viewType = 'work';
                 detailId = currentActiveTitle;
             } else {
@@ -252,7 +333,9 @@
                 }
 
                 // 2. Apply view state
-                if (state.viewType === 'list') {
+                if (state.viewType === 'contact') {
+                    showContact();
+                } else if (state.viewType === 'list') {
                     resetViewInternal();
                 } else if (state.viewType === 'work') {
                     const workObj = works.find(w => w.title === state.detailId);
@@ -291,6 +374,8 @@
             }
         }
 
+        const contactPanel = document.getElementById('contact-panel');
+        const contactButton = document.getElementById('nav-contact');
         const workList = document.getElementById('work-list');
         const previewImg = document.getElementById('preview-image');
         const previewContainer = document.getElementById('preview-container');
@@ -393,6 +478,7 @@
 
         // 【4】選択（ロック）状態にする関数
         function selectWorkInternal(element, data) {
+            closeContact();
             currentActiveItem = element;
             currentActiveTitle = data ? data.title : null;
             // Lock center column scrolling
@@ -673,7 +759,25 @@
             });
         }
 
+        function showContact() {
+            resetViewInternal();
+            contactPanel.hidden = false;
+            document.body.classList.add('contact-open');
+            contactButton.setAttribute('aria-expanded', 'true');
+            contactPanel.scrollTop = 0;
+            document.getElementById('contact-title').focus();
+            pushState();
+        }
+
+        function closeContact() {
+            contactPanel.hidden = true;
+            document.body.classList.remove('contact-open');
+            contactButton.setAttribute('aria-expanded', 'false');
+        }
+
         function showInfoPageInternal(type, element) {
+            closeContact();
+            currentActiveTitle = null;
             clearConnectionLines();
             if (currentActiveItem) {
                 currentActiveItem = null;
@@ -726,6 +830,7 @@
         }
 
         function resetViewInternal() {
+            closeContact();
             clearConnectionLines();
             document.querySelector('.column.center').style.overflowY = 'auto';
             document.body.classList.remove('mobile-detail-open');

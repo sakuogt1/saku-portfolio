@@ -60,12 +60,74 @@ body {
     transform: translateY(0.08em);
 }
 
-.sns-links .contact-email {
-    font-size: 0.8rem;
-    color: #848484;
-    margin-top: 14px;
-    margin-bottom: 6px;
-    width: fit-content;
+#nav-contact {
+    margin-top: 10px;
+    padding: 0;
+    border: 0;
+    border-bottom: 1px solid transparent;
+    background: none;
+    color: #595959;
+    font: inherit;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+#nav-contact:hover,
+#nav-contact[aria-expanded="true"] {
+    color: #333;
+    border-bottom-color: currentColor;
+}
+
+body.contact-open .column.center,
+body.contact-open .column.right {
+    display: none;
+}
+
+.column.contact-panel {
+    flex: 1;
+    min-width: 0;
+    overflow-y: auto;
+    padding-top: 12.6vh;
+    line-height: 1.8;
+    font-size: 0.95rem;
+}
+
+.contact-panel article {
+    max-width: 52rem;
+    overflow-wrap: anywhere;
+}
+
+.contact-panel h2 {
+    margin: 2rem 0 0.75rem;
+    font-size: 1.25rem;
+}
+
+.contact-panel h2:first-child {
+    margin-top: 0;
+}
+
+.contact-panel h3 {
+    margin: 1.25rem 0 0.4rem;
+    font-size: 1rem;
+}
+
+.contact-panel p,
+.contact-panel ul {
+    margin-bottom: 0.75rem;
+}
+
+.contact-panel ul {
+    padding-left: 1.3em;
+}
+
+.contact-panel a {
+    color: inherit;
+}
+
+.contact-templates {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+    gap: 0 2rem;
 }
 
 .sns-links a:hover {
@@ -437,6 +499,12 @@ body {
         /* Remove top margin so it sits closer to nav */
         margin-bottom: 2rem;
         /* Add bottom margin to separate from work list */
+    }
+
+    .column.contact-panel {
+        order: 2;
+        overflow: visible;
+        padding: 0 20px 72px;
     }
 
     /* Center Column (List) on Mobile */
