@@ -64,18 +64,18 @@ body {
     padding-top: 1lh;
 }
 
-#nav-contact {
+.secondary-nav #nav-contact {
+    appearance: none;
     padding: 0;
     border: 0;
     border-bottom: 1px solid transparent;
     background: none;
-    color: #595959;
     font: inherit;
     cursor: pointer;
 }
 
-#nav-contact:hover,
-#nav-contact[aria-expanded="true"] {
+.secondary-nav #nav-contact:hover,
+.secondary-nav #nav-contact[aria-expanded="true"] {
     color: #333;
     border-bottom-color: currentColor;
 }
@@ -202,12 +202,16 @@ body.contact-open .column.right {
 /* カテゴリーの基本スタイル（最初は少し薄くしておく） */
 /* style.css */
 /* style.css */
+.category-nav li,
+.secondary-nav #nav-contact {
+    font-size: 0.9rem;
+    color: #909090;
+}
+
 .category-nav li {
     list-style: none;
     cursor: pointer;
     margin-bottom: 6px;
-    font-size: 0.9rem;
-    color: #909090;
     clear: both;
     display: block;
     width: 100%;
