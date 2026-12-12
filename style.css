@@ -126,6 +126,14 @@ body.contact-open .column.right {
     color: inherit;
 }
 
+.contact-panel a.example-link {
+    color: #6495ed;
+}
+
+.contact-panel a.example-link:hover {
+    color: #8bb1f2;
+}
+
 .contact-templates {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
