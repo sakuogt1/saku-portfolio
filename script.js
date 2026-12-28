@@ -619,11 +619,15 @@ fetchWorks();
 // Scroll Synchronization
 
 function syncScroll(e) {
-    if (window.innerWidth <= 768 || !contactPanel.hidden || e.ctrlKey || !e.deltaY) return;
+    if (window.innerWidth <= 768 || e.ctrlKey || !e.deltaY) return;
     if (e.currentTarget !== leftColumn && !currentActiveItem) return;
 
-    const target = currentActiveItem || document.querySelector('#nav-about.active')
-        ? rightColumn : centerColumn;
+    let target = centerColumn;
+    if (!contactPanel.hidden) {
+        target = contactPanel;
+    } else if (currentActiveItem || document.querySelector('#nav-about.active')) {
+        target = rightColumn;
+    }
     e.preventDefault();
     target.scrollTop += e.deltaY;
 }
