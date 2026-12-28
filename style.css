@@ -279,14 +279,27 @@ body.contact-open .column.right {
 }
 
 /* 作品リスト */
+#work-list {
+    --work-gap: 0.18rem;
+}
+
 .work-item {
+    position: relative;
     font-size: 0.9rem;
     line-height: 1.5;
-    margin-bottom: 0.18rem;
+    margin-bottom: var(--work-gap);
     cursor: pointer;
     border-bottom: 1.1px solid transparent;
     /* Reserve space */
     transition: opacity 0.1s ease;
+}
+
+/* 行間も下の作品のホバー・クリック範囲に含める */
+.work-item + .work-item::before {
+    content: "";
+    position: absolute;
+    inset: auto 0 100%;
+    height: var(--work-gap);
 }
 
 .work-item:hover {
