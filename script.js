@@ -619,21 +619,13 @@ fetchWorks();
 // Scroll Synchronization
 
 function syncScroll(e) {
-    const isAboutActive = document.querySelector('.secondary-nav li.active');
-    const isLeft = e.currentTarget.classList.contains('left');
+    if (window.innerWidth <= 768 || !contactPanel.hidden || e.ctrlKey || !e.deltaY) return;
+    if (e.currentTarget !== leftColumn && !currentActiveItem) return;
 
-    if (currentActiveItem) {
-        e.preventDefault();
-        rightColumn.scrollTop += e.deltaY;
-    }
-    else if (isAboutActive) {
-        // Only sync left column scroll to right
-        if (isLeft) {
-            e.preventDefault();
-            rightColumn.scrollTop += e.deltaY;
-        }
-        // (Center column continues to scroll naturally)
-    }
+    const target = currentActiveItem || document.querySelector('#nav-about.active')
+        ? rightColumn : centerColumn;
+    e.preventDefault();
+    target.scrollTop += e.deltaY;
 }
 
 centerColumn.addEventListener('wheel', syncScroll, { passive: false });
