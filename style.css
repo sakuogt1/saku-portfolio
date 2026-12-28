@@ -212,7 +212,8 @@ body.contact-open .column.right {
 /* カテゴリーの基本スタイル（最初は少し薄くしておく） */
 /* style.css */
 /* style.css */
-.category-nav li {
+.category-nav li,
+.secondary-nav li {
     font-size: 0.9rem;
     color: #909090;
     list-style: none;
@@ -224,14 +225,15 @@ body.contact-open .column.right {
     /* Hit area full width */
 }
 
-.category-nav li span {
+.category-nav li span,
+.secondary-nav li span {
     display: inline-block;
     border-bottom: 1px solid transparent;
-    transition: border-bottom 0s ease;
 }
 
 /* ホバーした時：色は変えず、アンダーバーだけ出す */
-.category-nav li:hover span {
+.category-nav li:hover span,
+.secondary-nav li:hover span {
     color: #a2a2a2;
     border-bottom: 1px solid #a2a2a2;
 }
@@ -249,27 +251,16 @@ body.contact-open .column.right {
     color: #4747ff;
 }
 
-/* Secondary Nav Styling (Same as category nav) */
 .secondary-nav li {
-    list-style: none;
-    cursor: pointer;
-    margin-bottom: 6px;
-    font-size: 0.9rem;
     color: #414141;
-    clear: both;
-    display: block;
-    width: 100%;
-    /* Hit area full width */
 }
 
-.secondary-nav li span {
-    display: inline-block;
-    border-bottom: 1px solid transparent;
-}
-
-.secondary-nav li:hover span {
-    color: #a2a2a2;
-    border-bottom: 1px solid #a2a2a2;
+#detail-tags {
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 1rem;
+    font-size: 0.8rem;
+    color: #666;
 }
 
 #nav-storage {
