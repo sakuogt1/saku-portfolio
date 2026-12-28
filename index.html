@@ -76,7 +76,7 @@
                 <nav class="secondary-nav" style="margin-top: 3rem;">
                     <ul>
                         <li id="nav-about" onclick="showInfoPage('about', this)"><span>about</span></li>
-                        <li onclick="showContact()">
+                        <li onclick="contactPanel.hidden ? showContact() : resetView()">
                             <button type="button" id="nav-contact" aria-controls="contact-panel" aria-expanded="false">
                                 <span>contact</span>
                             </button>
