@@ -488,6 +488,9 @@
                 item.onclick = () => {
                     if (currentActiveItem === item || (currentActiveTitle && currentActiveTitle === work.title)) {
                         resetView();
+                        if (window.matchMedia("(hover: hover)").matches && item.matches(":hover")) {
+                            item.onmouseenter();
+                        }
                     } else {
                         selectWork(item, work);
                     }
