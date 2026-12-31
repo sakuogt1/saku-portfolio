@@ -30,7 +30,7 @@ a{color:inherit;text-decoration:none}
 #reset-layout:disabled{opacity:.5;cursor:default}
 #connections{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:visible}
 .edge .edge-line{fill:none;stroke:var(--line);stroke-width:.78;stroke-linecap:round;stroke-linejoin:round;vector-effect:none}
-.edge .edge-hit{fill:none;stroke:transparent;stroke-width:19;stroke-linecap:round;pointer-events:stroke;cursor:pointer}
+.edge .edge-hit{fill:transparent;stroke:none;pointer-events:fill;cursor:pointer}
 .edge circle{fill:#a6aaa9}
 .edge{transition:opacity 130ms ease}
 .edge.active .edge-line{stroke:var(--active);stroke-width:1.18}
@@ -46,7 +46,7 @@ a{color:inherit;text-decoration:none}
 .entry.active .entry-title{color:#222;text-decoration:underline;text-decoration-thickness:.6px;text-underline-offset:3px}
 .entry.active .entry-tags{color:#606060}
 .entry.dim{opacity:.48}
-.entry{transition:opacity 130ms ease}
+.entry{transition:opacity 130ms ease;cursor:pointer}
 #artworks{position:absolute;inset:0;z-index:1;pointer-events:none}
 .artwork{display:block;position:absolute;pointer-events:auto;outline:0;cursor:grab;touch-action:none;user-select:none;transition:opacity 130ms ease;overflow:visible}
 .artwork img{display:block;width:100%;height:100%;border-radius:3px;object-fit:contain;pointer-events:none;user-select:none}
@@ -222,8 +222,13 @@ function prepare(){
       const state={e,entry,label,art,edge,path,hit,corner,port,x:e.x,y:e.y,vx:0,vy:0,mass:Math.max(.7,Math.min(2,e.w*e.h/7500)),driftX:0,driftY:0};
       Object.assign(art.style,{width:e.w+"px",height:e.h+"px"});
       nextDriftTarget(state);states.set(e.id,state);place(state);
-      [label,thumb,art,hit].forEach(node=>wireHighlight(node,e.id));
-      label.addEventListener("click",()=>openDetail(e.id));thumb.addEventListener("click",()=>openDetail(e.id));
+      // The full row, including its date and blank areas, is selectable.
+      [entry,art,hit].forEach(node=>wireHighlight(node,e.id));
+      for(const node of [label,thumb]){
+        node.addEventListener("focus",()=>{if(!dialog.open)activate(e.id)});
+        node.addEventListener("blur",()=>{if(hoverId===e.id&&!entry.matches(":hover"))activate(null)});
+      }
+      entry.addEventListener("click",()=>openDetail(e.id));
       hit.addEventListener("click",()=>openDetail(e.id));
       art.addEventListener("click",ev=>{
         if(state.ignoreClick){state.ignoreClick=false;ev.preventDefault();return}
@@ -248,7 +253,9 @@ function updateLine(s){
   const endX=s.x+s.driftX,endY=s.y+s.driftY+s.e.h/2;
   const bendX=Math.max(x+2,Math.min(s.e.bendX,endX-6));
   s.path.setAttribute("d",`M ${x} ${y} H ${bendX} L ${endX} ${endY}`);
-  s.hit.setAttribute("d",`M ${x} ${y} H ${bendX}`);
+  // Match the full 25.5px row interval, leaving category gaps intact.
+  const rowTop=s.e.rowY,rowBottom=rowTop+25.5;
+  s.hit.setAttribute("d",`M 179.5 ${rowTop} H ${bendX} V ${rowBottom} H 179.5 Z`);
   s.corner.setAttribute("cx",bendX);s.corner.setAttribute("cy",y);
   const d=Math.hypot(endX-bendX,endY-y)||1;
   s.port.setAttribute("cx",endX-3.5*(endX-bendX)/d);s.port.setAttribute("cy",endY-3.5*(endY-y)/d);
