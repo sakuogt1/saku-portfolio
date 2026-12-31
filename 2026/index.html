@@ -136,6 +136,46 @@ const states=new Map(),byId=new Map(entries.map(e=>[e.id,e]));
 let scale=1,hoverId=null,selectedId=null,drag=null,raf=0;
 let physicsRAF=0,physicsLast=0,motionUntil=0;
 const FRICTION=4.4,MAX_SPEED=620,RESTITUTION=.22;
+const DRIFT_RADIUS=7,DRIFT_INTERVAL=1000/30;
+let driftRAF=0,driftLast=0;
+function nextDriftTarget(s){
+  const angle=Math.random()*Math.PI*2,r=DRIFT_RADIUS*Math.sqrt(Math.random());
+  s.driftFromX=s.driftX;s.driftFromY=s.driftY;
+  s.driftToX=Math.cos(angle)*r;s.driftToY=Math.sin(angle)*r;
+  s.driftElapsed=0;s.driftDuration=3500+Math.random()*4500;
+}
+function driftTick(now){
+  driftRAF=0;
+  if(mobile.matches||reduceMotion.matches)return;
+  const dt=driftLast?now-driftLast:DRIFT_INTERVAL;
+  if(dt>=DRIFT_INTERVAL){
+    driftLast=now;
+    if(!drag&&!physicsRAF&&!dialog.open&&!document.hidden){
+      for(const s of states.values()){
+        // Keep the hovered image steady enough to select.
+        if(hoverId===s.e.id)continue;
+        s.driftElapsed+=Math.min(dt,80);
+        if(s.driftElapsed>=s.driftDuration)nextDriftTarget(s);
+        const t=s.driftElapsed/s.driftDuration,u=t*t*(3-2*t);
+        s.driftX=s.driftFromX+(s.driftToX-s.driftFromX)*u;
+        s.driftY=s.driftFromY+(s.driftToY-s.driftFromY)*u;
+        place(s);updateLine(s);
+      }
+    }
+  }
+  driftRAF=requestAnimationFrame(driftTick);
+}
+function syncDrift(){
+  if(mobile.matches||reduceMotion.matches){
+    if(driftRAF)cancelAnimationFrame(driftRAF);
+    driftRAF=0;driftLast=0;
+    for(const s of states.values()){
+      s.driftX=s.driftY=0;nextDriftTarget(s);place(s);updateLine(s);
+    }
+  }else if(!driftRAF){
+    driftLast=0;driftRAF=requestAnimationFrame(driftTick);
+  }
+}
 function el(tag,cls,content){
   const n=document.createElement(tag);if(cls)n.className=cls;if(content!==undefined)n.textContent=content;return n;
 }
@@ -179,8 +219,9 @@ function prepare(){
       const edge=svgEl("g"),path=svgEl("path"),hit=svgEl("path"),corner=svgEl("circle"),port=svgEl("circle");
       edge.classList.add("edge");path.classList.add("edge-line");hit.classList.add("edge-hit");hit.setAttribute("aria-hidden","true");
       corner.setAttribute("r","1.25");port.setAttribute("r","1.4");edge.append(path,hit,corner,port);svg.append(edge);
-      const state={e,entry,label,art,edge,path,hit,corner,port,x:e.x,y:e.y,vx:0,vy:0,mass:Math.max(.7,Math.min(2,e.w*e.h/7500))};
-      states.set(e.id,state);place(state);
+      const state={e,entry,label,art,edge,path,hit,corner,port,x:e.x,y:e.y,vx:0,vy:0,mass:Math.max(.7,Math.min(2,e.w*e.h/7500)),driftX:0,driftY:0};
+      Object.assign(art.style,{width:e.w+"px",height:e.h+"px"});
+      nextDriftTarget(state);states.set(e.id,state);place(state);
       [label,thumb,art,hit].forEach(node=>wireHighlight(node,e.id));
       label.addEventListener("click",()=>openDetail(e.id));thumb.addEventListener("click",()=>openDetail(e.id));
       hit.addEventListener("click",()=>openDetail(e.id));
@@ -194,13 +235,17 @@ function prepare(){
   }
 }
 function place(s){
-  Object.assign(s.art.style,{left:s.x+"px",top:s.y+"px",width:s.e.w+"px",height:s.e.h+"px"});
+  Object.assign(s.art.style,{left:(s.x+s.driftX)+"px",top:(s.y+s.driftY)+"px"});
+}
+function measureLineAnchor(s){
+  const base=stage.getBoundingClientRect(),l=s.label.getBoundingClientRect();
+  s.anchorX=(l.right-base.left)/scale+9;s.anchorY=(l.top+l.height/2-base.top)/scale;
 }
 function updateLine(s){
   if(mobile.matches)return;
-  const base=stage.getBoundingClientRect(),l=s.label.getBoundingClientRect();
-  const x=(l.right-base.left)/scale+9,y=(l.top+l.height/2-base.top)/scale;
-  const endX=s.x,endY=s.y+s.e.h/2;
+  if(s.anchorX===undefined)measureLineAnchor(s);
+  const x=s.anchorX,y=s.anchorY;
+  const endX=s.x+s.driftX,endY=s.y+s.driftY+s.e.h/2;
   const bendX=Math.max(x+2,Math.min(s.e.bendX,endX-6));
   s.path.setAttribute("d",`M ${x} ${y} H ${bendX} L ${endX} ${endY}`);
   s.hit.setAttribute("d",`M ${x} ${y} H ${bendX}`);
@@ -209,7 +254,7 @@ function updateLine(s){
   s.port.setAttribute("cx",endX-3.5*(endX-bendX)/d);s.port.setAttribute("cy",endY-3.5*(endY-y)/d);
 }
 function updateAll(){
-  cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{for(const s of states.values())updateLine(s)});
+  cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{if(!mobile.matches){for(const s of states.values())measureLineAnchor(s);for(const s of states.values())updateLine(s)}});
 }
 function fit(){
   if(mobile.matches){stopPhysics();scale=1;stage.style.transform="";wrap.style.height="";return}
@@ -348,7 +393,9 @@ document.querySelector("#detail-close").addEventListener("click",()=>dialog.clos
 dialog.addEventListener("click",ev=>{if(ev.target===dialog){const r=dialog.getBoundingClientRect();if(ev.clientX<r.left||ev.clientX>r.right||ev.clientY<r.top||ev.clientY>r.bottom)dialog.close()}});
 dialog.addEventListener("close",()=>{selectedId=null;hoverId=null;refreshActive()});
 reset.addEventListener("click",()=>{stopPhysics();drag=null;for(const s of states.values()){s.x=s.e.x;s.y=s.e.y;s.art.classList.remove("dragging");place(s)}updateAll();moved();activate(null)});
-prepare();fit();new ResizeObserver(fit).observe(wrap);mobile.addEventListener("change",fit);
+prepare();fit();new ResizeObserver(fit).observe(wrap);
+mobile.addEventListener("change",()=>{fit();syncDrift()});
+reduceMotion.addEventListener("change",syncDrift);syncDrift();
 window.addEventListener("load",updateAll);
 if(document.fonts)document.fonts.ready.then(updateAll);
 </script>
