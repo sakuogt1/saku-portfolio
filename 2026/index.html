@@ -142,7 +142,7 @@ function nextDriftTarget(s){
   const angle=Math.random()*Math.PI*2,r=DRIFT_RADIUS*Math.sqrt(Math.random());
   s.driftFromX=s.driftX;s.driftFromY=s.driftY;
   s.driftToX=Math.cos(angle)*r;s.driftToY=Math.sin(angle)*r;
-  s.driftElapsed=0;s.driftDuration=3500+Math.random()*4500;
+  s.driftElapsed=0;s.driftDuration=1750+Math.random()*2250;
 }
 function driftTick(now){
   driftRAF=0;
