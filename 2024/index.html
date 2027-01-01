@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f3f3f3">
+<title>2024 – Saku</title>
+<meta name="description" content="Saku – 2024 year in review. Works, productions and live performances.">
+<link rel="canonical" href="https://sakuogt.com/2024">
+<style>
+:root{--paper:#f3f3f3;--ink:#434343;--muted:#858585;--line:#bcbcbc;--active:#626262;--font:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",Arial,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--paper);color:var(--ink);font-family:var(--font);font-weight:400}
+button,a{-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:1px solid #707070;outline-offset:4px}
+a{color:inherit;text-decoration:none}
+#stage-wrap{position:relative;width:100%;overflow:hidden;min-height:100vh}
+#stage{position:absolute;left:0;top:0;width:100%;height:1000px;background:var(--paper);isolation:isolate}
+#masthead{position:absolute;left:32px;top:24px;z-index:3}
+.home{font-size:17.6px;font-weight:300;display:inline-block;line-height:1.4}
+.home:hover{text-decoration:underline;text-underline-offset:4px}
+.heading{display:flex;align-items:baseline;gap:23px;margin:7px 0 0;font-weight:300;white-space:nowrap}
+.year{font-size:44px;letter-spacing:-2px;line-height:1.1}
+.subheading{font-size:17px;font-weight:300}
+.controls{position:absolute;top:39px;right:44px;z-index:3;display:flex;align-items:center;gap:14px;color:var(--muted);font-size:12px}
+#reset-layout{border-bottom:1px solid transparent}
+#reset-layout:not(:disabled):hover{border-color:currentColor;color:var(--ink)}
+#reset-layout:disabled{opacity:.5;cursor:default}
+#connections{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:visible}
+.edge .edge-line{fill:none;stroke:var(--line);stroke-width:.78;stroke-linecap:round;stroke-linejoin:round;vector-effect:none}
+.edge .edge-hit{fill:transparent;stroke:none;pointer-events:fill;cursor:pointer}
+.edge circle{fill:#a6aaa9}
+.edge{transition:opacity 130ms ease}
+.edge.active .edge-line{stroke:var(--active);stroke-width:1.18}
+.edge.active circle{fill:var(--active);r:1.85}
+.group-heading{position:absolute;left:32px;z-index:2;white-space:nowrap}
+.group-heading h2{font-size:14.4px;font-weight:400;line-height:1.3;margin:0;display:inline;border-bottom:.8px solid var(--ink);padding-bottom:2px}
+.group-heading .count{font-size:13px;color:var(--muted);display:block;margin-top:9px}
+.entry{position:absolute;left:146px;height:24px;display:flex;align-items:center;gap:0;white-space:nowrap;z-index:2}
+.entry-date{width:50px;font-size:12px;color:#777;flex:none;font-variant-numeric:tabular-nums}
+.entry-label{display:inline-flex;align-items:baseline;gap:10px;line-height:1.05;text-align:left}
+.entry-title{font-size:14.4px;font-weight:400;line-height:1.2}
+.entry-tags{font-size:10px;color:var(--muted);line-height:1.3}
+.entry.active .entry-title{color:#222;text-decoration:underline;text-decoration-thickness:.6px;text-underline-offset:3px}
+.entry.active .entry-tags{color:#606060}
+.entry.dim{opacity:.48}
+.entry{transition:opacity 130ms ease;cursor:pointer}
+#artworks{position:absolute;inset:0;z-index:1;pointer-events:none}
+.artwork{display:block;position:absolute;pointer-events:auto;outline:0;cursor:grab;touch-action:none;user-select:none;transition:opacity 130ms ease;overflow:visible}
+.artwork img{display:block;width:100%;height:100%;border-radius:3px;object-fit:contain;pointer-events:none;user-select:none}
+.artwork.active{z-index:5}
+.artwork.active img{outline:1px solid #8e8e8e;outline-offset:3px}
+.artwork.dim{opacity:.35}
+#stage.drag-mode .artwork.dim{opacity:.72}
+.artwork.dragging{z-index:6;cursor:grabbing;opacity:1}
+.artwork:focus-visible img{outline:1px solid #777;outline-offset:3px}
+.mobile-art{display:none}
+.footer{position:absolute;left:44px;bottom:18px;color:var(--muted);font-size:12px;z-index:3}
+dialog{border:0;box-shadow:0 12px 60px #0002;background:var(--paper);color:var(--ink);padding:28px 30px;max-width:min(760px,calc(100vw - 36px));width:100%;max-height:calc(100dvh - 44px);overflow:auto;border-radius:3px}
+dialog::backdrop{background:rgba(30,30,30,.25);backdrop-filter:blur(2px)}
+.detail-top{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:18px;font-size:12px;color:var(--muted)}
+.detail-close{font-size:15px;color:var(--ink);padding:5px 0 5px 12px}
+.detail-close:hover{text-decoration:underline;text-underline-offset:3px}
+.detail-content{display:grid;grid-template-columns:minmax(140px,.9fr) minmax(0,1fr);gap:24px;align-items:start}
+.detail-visual{min-width:0;display:flex;flex-direction:column;gap:14px}
+.detail-image{width:100%;max-height:430px;object-fit:contain;object-position:top;border-radius:3px}
+.detail-media{width:100%;min-width:0}
+.detail-player{display:block;width:100%;border:0;background:transparent}
+.player-youtube{aspect-ratio:16/9;min-height:200px}
+.player-soundcloud{height:166px}
+.detail-title{font-weight:400;font-size:22px;line-height:1.4;margin:0 0 8px;white-space:normal}
+.detail-tags{color:var(--muted);font-size:12px;margin:0 0 16px}
+.detail-text,.detail-credits{font-size:13px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 16px}
+.detail-credits{color:#666}
+.detail-link{display:inline-block;font-size:14px;border-bottom:1px solid #999;padding-bottom:2px}
+.detail-link:hover{color:#111;border-color:#111}
+[hidden]{display:none!important}
+#stage.stacked #masthead{position:relative;left:0;top:0;margin:24px 20px 28px}
+#stage.stacked .controls{top:31px;right:20px}
+#stage.stacked #groups{position:relative;margin:0 20px;z-index:2}
+#stage.stacked .group{margin-bottom:20px}
+#stage.stacked .group-heading{position:static;display:flex;align-items:baseline;gap:10px;margin:0 0 8px}
+#stage.stacked .group-heading .count{display:inline;margin:0}
+#stage.stacked .entry{position:static;white-space:normal;height:auto;min-height:24px;display:grid;grid-template-columns:50px minmax(0,1fr);gap:0}
+#stage.stacked .entry-label{flex-wrap:wrap;gap:3px 10px;white-space:normal;line-height:1.25;min-width:0}
+#stage.stacked .entry-title{overflow-wrap:anywhere}
+#stage.stacked #connections{display:none}
+@media(max-width:760px){
+ .controls span{display:none}
+ .detail-content{grid-template-columns:1fr;gap:18px}
+ .detail-image{max-height:235px}
+ dialog{padding:20px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<!-- Matches the font declared by the main portfolio; the fallback works offline. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@300;400;500&display=swap">
+</head>
+<body>
+<main id="stage-wrap">
+  <div id="stage">
+    <header id="masthead"><a class="home" href="/" aria-label="Saku portfolio home">Saku</a><h1 class="heading"><span class="year">2024</span><span class="subheading">year in review</span></h1></header>
+    <div class="controls"><span>drag or flick images</span><button id="reset-layout" type="button" disabled>reset layout</button></div>
+    <svg id="connections" aria-hidden="true"></svg>
+    <div id="groups"></div><div id="artworks"></div>
+    <footer class="footer">20 entries</footer>
+  </div>
+</main>
+<dialog id="detail" aria-labelledby="detail-title">
+  <div class="detail-top"><span id="detail-meta"></span><button type="button" id="detail-close" class="detail-close" aria-label="Close details">close ×</button></div>
+  <div class="detail-content">
+    <div class="detail-visual">
+      <img id="detail-image" class="detail-image" alt="">
+      <div id="detail-media" class="detail-media" hidden></div>
+    </div>
+    <div>
+      <h2 id="detail-title" class="detail-title"></h2>
+      <p id="detail-tags" class="detail-tags"></p>
+      <p id="detail-text" class="detail-text"></p>
+      <p id="detail-credits" class="detail-credits"></p>
+      <a id="detail-link" class="detail-link" target="_blank" rel="noopener noreferrer" hidden></a>
+    </div>
+  </div>
+</dialog>
+<script id="portfolio-data" type="application/json">[{"id":"w01","title":"higma - バブル (Saku Remix)","date":"02.23","group":"personal work","tags":["remix","vocaloid"],"image":"/webp%20cover%20art/bubble%20jacket.webp","description":"the vocaloid collection2024 winter remix部門 参加曲","credits":"music, lyrics: higma\nvocal: 初音ミク, ナースロボ＿タイプT\nvideo: Saku, umesora","link":"https://youtu.be/Gd4eR3jYCdc?si=qzobMhfhkSNzHjvT","linkTitle":"original","rowY":124,"nx":0.15491542213328202,"ny":0.03504362882262113,"nb":0.3081886546326538,"nominal":88.86,"w":88.86,"h":88.86,"x":669.7119399599769,"y":121.02617729357269},{"id":"w02","title":"Kyototower","date":"03.16","group":"personal work","tags":["original","vocaloid"],"image":"/webp%20cover%20art/kyototower_big.webp","description":"初音ミクの声を扱ったアンビエント作品集\n\nよかろいど福岡にて初頒布\n2026.01.01 リマスター音源 + ボーナストラックを公開","credits":"music Kyototower (Saku), w/ irukanotane (M4,5)\nremixed by irukanotane, タチマナユ\ncover art: 水菜","link":"https://linkco.re/68yrurX2?lang=en","linkTitle":"stream","rowY":148,"nx":0.7627490489596834,"ny":0.08453103331759228,"nb":0.2754379671305672,"nominal":76.66,"w":76.66,"h":76.66,"x":943.2370720318576,"y":150.71861999055537},{"id":"w03","title":"カワムラシキ - 大怪獣が歩いてる (Saku Remix)","date":"03.22","group":"personal work","tags":["remix","vocaloid"],"image":"/webp%20cover%20art/daikai.webp","description":"","credits":"music, lyrics: カワムラシキ\nillustration: muyoku","link":"https://youtu.be/CvRvL81527w","linkTitle":"original","rowY":172,"nx":0.44920685402003163,"ny":0.12492526080894159,"nb":0.4034912858026468,"nominal":85.83,"w":85.83,"h":85.83,"x":802.1430843090143,"y":174.95515648536497},{"id":"w04","title":"すずめのめ - わたあめ (Saku Remix)","date":"04.01","group":"personal work","tags":["remix","vocaloid"],"image":"/webp%20cover%20art/domow2.webp","description":"","credits":"music, lyrics,illustration: すずめのめ\nvocal: 重音テト","link":"https://youtu.be/ZpB0QvEGm_Y?si=9Gr5pPdN3jyLRwGp","linkTitle":"original","rowY":196,"nx":0.0928544063679078,"ny":0.1666192853147432,"nb":0.6484508147888096,"nominal":81.87,"w":81.87,"h":81.87,"x":641.7844828655585,"y":199.97157118884593},{"id":"w05","title":"Max for Live Device","date":"05.11","group":"personal work","tags":[],"image":"/webp%20cover%20art/m4l.webp","description":"自作のM4Lデバイスを公開しています","credits":"","link":"https://maxforlive.com/profile/user/sakuogt?tab=devices","linkTitle":"maxforlive","rowY":220,"nx":0.6714671692166765,"ny":0.2469851773243588,"nb":0.2254245578187642,"nominal":86.3,"w":86.3,"h":86.3,"x":902.1602261475044,"y":248.19110639461528},{"id":"w06","title":"雨予報","date":"06.02","group":"personal work","tags":["doujin","original","vocaloid"],"image":"/webp%20cover%20art/ameyoho_jacket.webp","description":"足立の一歩\ncompilation album『レイトショー』収録曲","credits":"music, lyrics, video: Saku\nvocal: 足立レイ / 初音ミク\nvocal tuning (足立レイ): をのい\nmastering : 吉田夜世","link":"https://vocadb.net/Al/41932","linkTitle":"vocadb","rowY":244,"nx":0.24482059069877019,"ny":0.284197534774141,"nb":0.7911207225519603,"nominal":74.82,"w":74.82,"h":74.82,"x":710.1692658144466,"y":270.51852086448457},{"id":"w07","title":"放送委員","date":"06.02","group":"personal work","tags":["doujin","original","vocaloid"],"image":"/webp%20cover%20art/%E6%94%BE%E9%80%81%E5%A7%94%E5%93%A1jacket.webp","description":"足立の一歩\ncompilation album『足立のわだち』収録曲","credits":"music: Saku\nvoice: 足立レイ\nvoice tuning, video director: をのい","link":"https://booth.pm/ja/items/5974964?srsltid=AfmBOoqDQDATmXhmci1xPYGnt2U_1ngHklDqYuxrMv34iWUsaeN-cz_O","linkTitle":"BOOTH","rowY":268,"nx":0.8193478145322484,"ny":0.3211240598789219,"nb":0.09971228133950874,"nominal":78.64,"w":78.64,"h":78.64,"x":968.7065165395118,"y":292.6744359273531},{"id":"w08","title":"彫空","date":"06.02","group":"personal work","tags":["original","collaborate"],"image":"/webp%20cover%20art/%E5%BD%AB%E7%A9%BA.webp","description":"絵を担当したをのい氏と互いの制作を観察しつつ作りました。\n\n足立レイオンリーイベント「足立の一歩」にて頒布","credits":"music: Saku, 足立レイ\nillustration: をのい","link":"","linkTitle":"","rowY":292,"nx":0.472054933360352,"ny":0.3584640748196389,"nb":0.6819780485192015,"nominal":86.49,"w":86.49,"h":86.49,"x":812.4247200121583,"y":315.0784448917833},{"id":"w09","title":"サカナクション - ネプトゥーヌス (miku cover)","date":"08.07","group":"personal work","tags":["remix","vocaloid"],"image":"/webp%20cover%20art/SoundAround%28%20%3B%20%E2%88%80%20%3B%20%29%E3%82%BF%E3%82%A4%E3%83%88%E3%83%AB%E3%81%AA%E3%81%97.webp","description":"","credits":"music: サカナクション\nlyrics: 山口一郎\nillustration: をのい","link":"https://youtu.be/PDhOqXQ81Dw?si=sj2WpDVCg0gIO8o-","linkTitle":"original","rowY":316,"nx":0.0856239360620156,"ny":0.41819304176361094,"nb":0.22097543758645888,"nominal":80.11,"w":80.11,"h":80.11,"x":638.530771227907,"y":350.91582505816655},{"id":"w10","title":"久白空展","date":"11.21","group":"personal work","tags":["exhibition","collaborate"],"image":"/webp%20cover%20art/kujira_sui_KV.webp","description":"二次創作とキャラクター文化に注目した展示会を開催いたしました\n企画、音効制作、音響/映像システムを担当\n\nヘッドホンと前後の小型スピーカーを組み合わせた音響システムと、4面のモニターの制御を行いました","credits":"at 大橋キャンパスデザインコモン2F, 芸工図書館映像音響ラウンジ","link":"https://x.com/kujirasui_ten","linkTitle":"久白空展 (X)","rowY":340,"nx":0.6911031023988878,"ny":0.4624185111807426,"nb":0.7876304689491457,"nominal":76.35,"w":76.35,"h":76.35,"x":910.9963960794995,"y":377.4511067084456},{"id":"w11","title":"Watercolor","date":"11.21","group":"personal work","tags":["original","exhibition"],"image":"/webp%20cover%20art/kujirasui1.webp","description":"久白空という架空のキャラクターを扱った音楽/映像作品制作を行いました","credits":"music, video: Saku\nvoice: 久白空","link":"https://youtu.be/khOtDJAvosQ?si=DTQ0QxxEGTdpsGvH","linkTitle":"久白空展 会場 archive","rowY":364,"nx":0.2622226858549581,"ny":0.512909666251573,"nb":0.06650768835393475,"nominal":88.44,"w":88.44,"h":88.44,"x":718.0002086347312,"y":407.7457997509438},{"id":"w12","title":"ビジブル","date":"11.23","group":"personal work","tags":["doujin","original","collaborate","vocaloid"],"image":"/webp%20cover%20art/mkgarage_vol2.webp","description":"THE VOC@LOID M@STER 57\ncompilation album『MKGarage vol.2』収録曲","credits":"music, lyrics, video assets : Saku\nvocal: 初音ミク\nco-arrangement, video director: すずめのめ\nmastering : しおばにら（コンピ収録版）","link":"https://booth.pm/ja/items/6316453?srsltid=AfmBOopegjYhGOD0Df22i3qIzOe6soWVmbKs7spDIqbC4gXnS8MhcGUA","linkTitle":"BOOTH","rowY":388,"nx":0.985,"ny":0.5670458500235216,"nb":0.8662941085893154,"nominal":87.28,"w":87.28,"h":87.28,"x":1043.25,"y":440.22751001411297},{"id":"w13","title":"サタスコ - サタスコ","date":"11.23","group":"personal work","tags":["doujin","original","collaborate","vocaloid"],"image":"/webp%20cover%20art/satasuko%20jacket.webp","description":"サタスコは、Saku, タチマナユ, すずめのめ, コサメガによるユニットです\n\nEP\n1. reflow\n2. ノート\n3. ベランダ\n4. キャラクター\n5. 楽しいこと\n\nTHE VOC@LOID M@STER57にて頒布","credits":"music, lyrics: サタスコ\nvocal: 初音ミク","link":"https://x.com/_stsk","linkTitle":"サタスコ (X)","rowY":412,"nx":0.5629862285104202,"ny":0.607929526944232,"nb":0.7736401595534348,"nominal":83.53,"w":83.53,"h":83.53,"x":853.3438028296891,"y":464.7577161665392},{"id":"w14","title":"SPICY & BEAUTY","date":"10.24","group":"client work","tags":[],"image":"/webp%20cover%20art/spicybeauty.webp","description":"アレンジメントを担当いたしました。","credits":"カレーとメイクに命を捧げるジェンダーレスエイジレスアーティスト・かりぃーぷぁくぷぁく 5thシングル\n\n・作詞：高沖泰大\n・作曲：竹本隼也\n・編曲：Saku\n・ミックスエンジニア：宮川麿（ヨジゲンムジカ）\n・レコーディングエンジニア：古賀玄也（project 5）\n・マスタリングエンジニア：ケン・アカマツ（Words Studio Japan）\n・レコーディングスタジオ：スタジオスリンキー\n・アートワーク：渡邊直仁、かりぃーぷぁくぷぁく","link":"https://prtimes.jp/main/html/rd/p/000000004.000148637.html","linkTitle":"press release","rowY":456,"nx":0.1486442516637363,"ny":0.6967837955983551,"nb":0.3608539485610184,"nominal":75.86,"w":75.86,"h":75.86,"x":666.8899132486813,"y":518.0702773590131},{"id":"w15","title":"higma - echo (Saku Remix)","date":"12.20","group":"client work","tags":["remix","vocaloid"],"image":"/webp%20cover%20art/samune_Saku_1.webp","description":"higma 3rd album『Beyond the Display』収録曲","credits":"music, lyrics: higma\nvocal: 初音ミク, higma","link":"https://linkco.re/SfZ7GSu0?lang=en","linkTitle":"stream","rowY":480,"nx":0.8113439447914722,"ny":0.7398065989884459,"nb":0.1701875587749698,"nominal":79.36,"w":79.36,"h":79.36,"x":965.1047751561625,"y":543.8839593930675},{"id":"w16","title":"合成音声のうたげ vol.0","date":"01.14","group":"live","tags":["vocaloid"],"image":"/webp%20cover%20art/%E5%90%88%E6%88%90%E9%9F%B3%E5%A3%B0%E3%81%AE%E3%81%86%E3%81%9F%E3%81%92.webp","description":"DJとして出演させていただきました","credits":"at EBISU BATICA","link":"https://passmarket.yahoo.co.jp/event/show/detail/02kwp4cv9tc31.html","linkTitle":"event info","rowY":524,"nx":0.40284398361350404,"ny":0.7943622680244984,"nb":0.8992903609263961,"nominal":80.83,"w":80.83,"h":80.83,"x":781.2797926260769,"y":576.617360814699},{"id":"w17","title":"ボーカロイド流体力学","date":"08.10","group":"live","tags":["vocaloid"],"image":"/webp%20cover%20art/%E3%83%9C%E3%82%AB%E6%B5%81%E4%BD%93.webp","description":"ライブに出演させていただきました","credits":"at 新宿Motion","link":"https://twipla.jp/events/619724","linkTitle":"event info","rowY":548,"nx":0.015,"ny":0.8336059479846369,"nb":0.782006965296033,"nominal":78.3,"w":78.3,"h":78.3,"x":606.75,"y":600.1635687907822},{"id":"w18","title":"第二回 パチミラ福岡","date":"08.16","group":"live","tags":["vocaloid"],"image":"/webp%20cover%20art/patimira.webp","description":"DJとして出演させていただきました","credits":"at Kieth Flack","link":"https://twipla.jp/events/620109","linkTitle":"event info","rowY":572,"nx":0.6167526182861414,"ny":0.8832092218017563,"nb":0.13329215086967341,"nominal":88.03,"w":88.03,"h":88.03,"x":877.5386782287636,"y":629.9255330810538},{"id":"w19","title":"SASAKRE FES 2024","date":"12.21","group":"live","tags":[],"image":"/webp%20cover%20art/sasakre%20fes.webp","description":"DJとして出演させていただきました","credits":"at 渋谷WOMB","link":"","linkTitle":"","rowY":596,"nx":0.2003456646608111,"ny":0.9096289906746006,"nb":0.648264104875419,"nominal":78.66,"w":78.66,"h":78.66,"x":690.155549097365,"y":645.7773944047603},{"id":"w20","title":"Beyond the Display Release Party","date":"12.22","group":"live","tags":["vocaloid"],"image":"/webp%20cover%20art/beyond%20the%20display.webp","description":"higmaさんのアルバム『Beyond the Display』\nリリースパーティに出演させていただきました","credits":"at WALL&WALL","link":"https://wallwall.zaiko.io/item/367959","linkTitle":"event info","rowY":620,"nx":0.8314903879352571,"ny":0.985,"nb":0.25339218445707795,"nominal":80.76,"w":80.76,"h":80.76,"x":974.1706745708657,"y":691.0}]</script>
+<script>
+"use strict";
+const entries=JSON.parse(document.querySelector("#portfolio-data").textContent);
+const entryMedia={"w01":{"type":"youtube","id":"-5SX8JYe-wA"},"w02":{"type":"soundcloud","url":"https://soundcloud.com/ix27582/sets/kyototower_2026"},"w03":{"type":"soundcloud","url":"https://soundcloud.com/sakuogt/daikaiju"},"w04":{"type":"youtube","id":"Mi6Pl_QXHDY"},"w06":{"type":"youtube","id":"gKwoHJSaBG4"},"w07":{"type":"youtube","id":"wY9Xr0-olN4"},"w08":{"type":"youtube","id":"paXSfLbLugY"},"w09":{"type":"soundcloud","url":"https://soundcloud.com/sakuogt/miku-cover"},"w10":{"type":"youtube","id":"OWD04msAjng"},"w11":{"type":"youtube","id":"SadaZOdr92Y"},"w12":{"type":"youtube","id":"7NZCY4vecCo"},"w13":{"type":"youtube","id":"FcS7KNL2tUg"},"w14":{"type":"youtube","id":"LO4uhN5nz-U"},"w15":{"type":"soundcloud","url":"https://soundcloud.com/sakuogt/echo-saku-remix-edit"},"w17":{"type":"youtube","id":"OWP1578sRPo"}};
+const stage=document.querySelector("#stage"),wrap=document.querySelector("#stage-wrap"),groupRoot=document.querySelector("#groups"),artRoot=document.querySelector("#artworks"),svg=document.querySelector("#connections"),dialog=document.querySelector("#detail"),reset=document.querySelector("#reset-layout");
+const groupNames=["personal work","client work","live"],NS="http://www.w3.org/2000/svg";
+const ROW_END=644,ROW_LEFT=146,ROW_H=24;
+let STAGE_W=1280,STAGE_H=1000,fieldLeft=600,fieldTop=100,stacked=false,initialized=false,resizeUntil=0,layoutDirty=false;
+let area=entries.reduce((v,e)=>v+e.w*e.h,0),maxArtWidth=Math.max(...entries.map(e=>e.w));
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const mobile={matches:false},reduceMotion=matchMedia("(prefers-reduced-motion: reduce)");
+const states=new Map(),byId=new Map(entries.map(e=>[e.id,e]));
+let scale=1,hoverId=null,selectedId=null,drag=null,raf=0;
+let physicsRAF=0,physicsLast=0,motionUntil=0;
+const FRICTION=4.4,MAX_SPEED=620,RESTITUTION=.22;
+const DRIFT_RADIUS=7,DRIFT_INTERVAL=1000/30;
+let driftRAF=0,driftLast=0;
+function nextDriftTarget(s){
+  const angle=Math.random()*Math.PI*2,r=DRIFT_RADIUS*Math.sqrt(Math.random());
+  s.driftFromX=s.driftX;s.driftFromY=s.driftY;
+  s.driftToX=Math.cos(angle)*r;s.driftToY=Math.sin(angle)*r;
+  s.driftElapsed=0;s.driftDuration=1750+Math.random()*2250;
+}
+function driftTick(now){
+  driftRAF=0;
+  if(mobile.matches||reduceMotion.matches)return;
+  const dt=driftLast?now-driftLast:DRIFT_INTERVAL;
+  if(dt>=DRIFT_INTERVAL){
+    driftLast=now;
+    if(!drag&&!physicsRAF&&!dialog.open&&!document.hidden){
+      for(const s of states.values()){
+        // Keep the hovered image steady enough to select.
+        if(hoverId===s.e.id)continue;
+        s.driftElapsed+=Math.min(dt,80);
+        if(s.driftElapsed>=s.driftDuration)nextDriftTarget(s);
+        const t=s.driftElapsed/s.driftDuration,u=t*t*(3-2*t);
+        s.driftX=s.driftFromX+(s.driftToX-s.driftFromX)*u;
+        s.driftY=s.driftFromY+(s.driftToY-s.driftFromY)*u;
+        place(s);updateLine(s);
+      }
+    }
+  }
+  driftRAF=requestAnimationFrame(driftTick);
+}
+function syncDrift(){
+  if(mobile.matches||reduceMotion.matches){
+    if(driftRAF)cancelAnimationFrame(driftRAF);
+    driftRAF=0;driftLast=0;
+    for(const s of states.values()){
+      s.driftX=s.driftY=0;nextDriftTarget(s);place(s);updateLine(s);
+    }
+  }else if(!driftRAF){
+    driftLast=0;driftRAF=requestAnimationFrame(driftTick);
+  }
+}
+function el(tag,cls,content){
+  const n=document.createElement(tag);if(cls)n.className=cls;if(content!==undefined)n.textContent=content;return n;
+}
+function svgEl(name){return document.createElementNS(NS,name)}
+function img(e,decorative=false){const n=el("img");n.src=e.image;n.alt=decorative?"":e.title;n.draggable=false;return n}
+function activate(id){
+  hoverId=id;refreshActive();
+}
+function refreshActive(){
+  const active=drag?.id||selectedId||hoverId;
+  stage.classList.toggle("drag-mode",!!drag?.moved);
+  for(const [id,s] of states){
+    const focused=active===id;
+    for(const node of [s.entry,s.art,s.edge]){
+      node.classList.toggle("active",focused);
+      node.classList.toggle("dim",!!active&&!focused);
+    }
+    s.edge.style.opacity=active&&!focused?".23":"1";
+
+  }
+}
+function wireHighlight(node,id){
+  node.addEventListener("pointerenter",ev=>{if(ev.pointerType!=="touch"&&!drag&&!dialog.open)activate(id)});
+  node.addEventListener("pointerleave",()=>{if(!drag&&hoverId===id)activate(null)});
+  node.addEventListener("focus",()=>{if(!dialog.open)activate(id)});
+  node.addEventListener("blur",()=>{if(hoverId===id)activate(null)});
+}
+function prepare(){
+  for(const name of groupNames){
+    const rows=entries.filter(e=>e.group===name);if(!rows.length)continue;
+    const section=el("section","group"),heading=el("div","group-heading"),h=el("h2","",name);
+    const headingId="heading-"+name.replace(/ /g,"-");h.id=headingId;section.setAttribute("aria-labelledby",headingId);
+    heading.style.top=(rows[0].rowY+1)+"px";heading.append(h,el("span","count",String(rows.length)));section.append(heading);
+    for(const e of rows){
+      const entry=el("article","entry"),date=el("time","entry-date",e.date),label=el("button","entry-label"),title=el("span","entry-title",e.title),tags=el("span","entry-tags",e.tags.join(" / "));
+      entry.style.top=e.rowY+"px";date.dateTime="2024-"+e.date.replace(".","-");
+      label.type="button";label.append(title);if(e.tags.length)label.append(tags);
+      label.setAttribute("aria-label",e.date+" "+e.title+" 詳細を表示");
+      const thumb=el("button","mobile-art");thumb.type="button";thumb.setAttribute("aria-label",e.title+" 詳細を表示");thumb.append(img(e,true));
+      entry.append(date,label,thumb);section.append(entry);
+      const art=el("button","artwork");art.type="button";art.setAttribute("aria-label",e.title+" 詳細を表示・ドラッグで移動");art.append(img(e,true));artRoot.append(art);
+      const edge=svgEl("g"),path=svgEl("path"),hit=svgEl("path"),corner=svgEl("circle"),port=svgEl("circle");
+      edge.classList.add("edge");path.classList.add("edge-line");hit.classList.add("edge-hit");hit.setAttribute("aria-hidden","true");
+      corner.setAttribute("r","1.25");port.setAttribute("r","1.4");edge.append(path,hit,corner,port);svg.append(edge);
+      const state={e,entry,label,art,edge,path,hit,corner,port,x:e.x,y:e.y,vx:0,vy:0,mass:Math.max(.7,Math.min(2,e.w*e.h/7500)),driftX:0,driftY:0};
+      Object.assign(art.style,{width:e.w+"px",height:e.h+"px"});
+      nextDriftTarget(state);states.set(e.id,state);place(state);
+      // The full row, including its date and blank areas, is selectable.
+      [entry,art,hit].forEach(node=>wireHighlight(node,e.id));
+      for(const node of [label,thumb]){
+        node.addEventListener("focus",()=>{if(!dialog.open)activate(e.id)});
+        node.addEventListener("blur",()=>{if(hoverId===e.id&&!entry.matches(":hover"))activate(null)});
+      }
+      entry.addEventListener("click",()=>openDetail(e.id));
+      hit.addEventListener("click",()=>openDetail(e.id));
+      art.addEventListener("click",ev=>{
+        if(state.ignoreClick){state.ignoreClick=false;ev.preventDefault();return}
+        openDetail(e.id);
+      });
+      art.addEventListener("pointerdown",ev=>beginDrag(ev,state));
+    }
+    groupRoot.append(section);
+  }
+}
+function place(s){
+  const b=bounds(s);
+  s.renderX=clamp(s.x+s.driftX,b.minX,b.maxX);
+  s.renderY=clamp(s.y+s.driftY,b.minY,b.maxY);
+  Object.assign(s.art.style,{left:s.renderX+"px",top:s.renderY+"px"});
+}
+function measureLineAnchor(s){
+  const base=stage.getBoundingClientRect(),l=s.label.getBoundingClientRect();
+  s.anchorX=(l.right-base.left)/scale+9;s.anchorY=(l.top+l.height/2-base.top)/scale;
+}
+function updateLine(s){
+  if(stacked)return;
+  if(s.anchorX===undefined)measureLineAnchor(s);
+  const x=s.anchorX,y=s.anchorY;
+  const endX=s.renderX??s.x,endY=(s.renderY??s.y)+s.e.h/2;
+  const bendX=Math.max(x+2,Math.min(fieldLeft-14+s.e.nb*85,endX-6));
+  s.path.setAttribute("d",`M ${x} ${y} H ${bendX} L ${endX} ${endY}`);
+  // Match the full 25.5px row interval, leaving category gaps intact.
+  const rowTop=s.e.rowY,rowBottom=rowTop+ROW_H;
+  s.hit.setAttribute("d",`M ${ROW_LEFT} ${rowTop} H ${bendX} V ${rowBottom} H ${ROW_LEFT} Z`);
+  s.corner.setAttribute("cx",bendX);s.corner.setAttribute("cy",y);
+  const d=Math.hypot(endX-bendX,endY-y)||1;
+  s.port.setAttribute("cx",endX-3.5*(endX-bendX)/d);s.port.setAttribute("cy",endY-3.5*(endY-y)/d);
+}
+function updateAll(){
+  cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{if(!mobile.matches){for(const s of states.values())measureLineAnchor(s);for(const s of states.values())updateLine(s)}});
+}
+function bounds(s){
+  return {minX:fieldLeft,maxX:Math.max(fieldLeft,STAGE_W-24-s.e.w),minY:fieldTop,maxY:Math.max(fieldTop,STAGE_H-30-s.e.h)};
+}
+function target(s){
+  const b=bounds(s);
+  return {x:b.minX+s.e.nx*(b.maxX-b.minX),y:b.minY+s.e.ny*(b.maxY-b.minY)};
+}
+function fit(){
+  const oldW=STAGE_W,oldH=STAGE_H,oldStack=stacked,oldLeft=fieldLeft,oldTop=fieldTop;
+  STAGE_W=Math.max(280,wrap.clientWidth);
+  // Narrow windows use a single-column list, then the same full-sized floating artwork field.
+  stacked=STAGE_W<900;stage.classList.toggle("stacked",stacked);
+  stage.style.width=STAGE_W+"px";
+  fieldLeft=stacked?20:Math.max(530,Math.ceil(Math.max(...[...states.values()].map(s=>s.label.getBoundingClientRect().right-stage.getBoundingClientRect().left)))+30);
+  fieldLeft=Math.min(fieldLeft,STAGE_W-maxArtWidth-40);
+  // On the stacked layout flow rows normally: wrap long titles and retain fixed type.
+  fieldTop=stacked?Math.ceil(groupRoot.getBoundingClientRect().bottom-stage.getBoundingClientRect().top)+24:100;
+  const free=Math.max(maxArtWidth,STAGE_W-fieldLeft-24);
+  const required=fieldTop+Math.ceil(area/(free*.52))+45;
+  STAGE_H=Math.max(stacked?fieldTop+350:ROW_END+44,window.innerHeight,required);
+  stage.style.height=STAGE_H+"px";wrap.style.height=STAGE_H+"px";
+  for(const s of states.values())measureLineAnchor(s);
+  if(!initialized||oldStack!==stacked||reduceMotion.matches){
+    stopPhysics();for(const s of states.values()){const t=target(s);s.x=t.x;s.y=t.y;s.vx=s.vy=0;}
+    initialized=true;
+    // Relax the initial overlaps before the first paint.
+    for(let n=0;n<32;n++)stepPhysics(1/60);
+    for(const s of states.values()){s.vx=s.vy=0;place(s);updateLine(s);}
+  }else if(Math.abs(oldW-STAGE_W)>.5||Math.abs(oldH-STAGE_H)>.5||Math.abs(oldLeft-fieldLeft)>.5||Math.abs(oldTop-fieldTop)>.5){
+    resizeUntil=performance.now()+2600;
+    for(const s of states.values())clampBody(s,true);
+    startPhysics();
+  }
+  updateAll();
+}
+function moved(){
+  reset.disabled=!layoutDirty;
+}
+function isHeld(s){return drag?.id===s.e.id&&drag.moved}
+function capVelocity(s,max=MAX_SPEED){const speed=Math.hypot(s.vx,s.vy);if(speed>max){s.vx*=max/speed;s.vy*=max/speed}}
+function clampBody(s,bounce=false){
+  const {minX,maxX,minY,maxY}=bounds(s);
+  // A moving wall pushes the bodies inward; the impulse is damped like ripples.
+  const wall=(p,v,min,max)=>{
+    if(p<min)return [Math.min(max,min+(bounce?Math.min((min-p)*.12,8):0)),bounce?Math.min(440,Math.max(0,-v*.46)+(min-p)*3):0];
+    if(p>max)return [Math.max(min,max-(bounce?Math.min((p-max)*.12,8):0)),bounce?-Math.min(440,Math.max(0,v*.46)+(p-max)*3):0];
+    return [p,v];
+  };
+  [s.x,s.vx]=wall(s.x,s.vx,minX,maxX);[s.y,s.vy]=wall(s.y,s.vy,minY,maxY);
+}
+// Artworks use soft rectangular contacts rather than hard packing. The smaller
+// side can overlap by about 12%, up to 12 design pixels, before a push occurs.
+function collide(a,b,dt){
+  const dx=b.x+b.e.w/2-a.x-a.e.w/2,dy=b.y+b.e.h/2-a.y-a.e.h/2;
+  const px=(a.e.w+b.e.w)/2-Math.abs(dx),py=(a.e.h+b.e.h)/2-Math.abs(dy);
+  const tolerance=Math.min(12,Math.max(5,.12*Math.min(a.e.w,a.e.h,b.e.w,b.e.h)));
+  if(px<=tolerance||py<=tolerance)return 0;
+  const penetration=Math.min(px,py)-tolerance;
+  let nx=0,ny=0;
+  if(px<py)nx=dx>=0?1:-1;else ny=dy>=0?1:-1;
+  const ia=isHeld(a)?0:1/a.mass,ib=isHeld(b)?0:1/b.mass,sum=ia+ib;
+  if(sum<=0)return penetration;
+  // Slide the bodies apart gently; the held image stays attached to the cursor.
+  const correction=Math.min(17,Math.max(0,penetration-.15)*.33)/sum;
+  a.x-=nx*correction*ia;a.y-=ny*correction*ia;
+  b.x+=nx*correction*ib;b.y+=ny*correction*ib;
+  // A moving body transfers some of its momentum to the other, like curling.
+  const rel=(b.vx-a.vx)*nx+(b.vy-a.vy)*ny;
+  if(rel<0){
+    const j=-(1+RESTITUTION)*rel/sum;
+    a.vx-=j*nx*ia;a.vy-=j*ny*ia;b.vx+=j*nx*ib;b.vy+=j*ny*ib;
+  }
+  // A small spring push keeps overlaps soft even when the cursor is slow.
+  const push=Math.min(90,penetration*10)*dt/sum;
+  a.vx-=push*nx*ia;a.vy-=push*ny*ia;b.vx+=push*nx*ib;b.vy+=push*ny*ib;
+  capVelocity(a);capVelocity(b);
+  if(!isHeld(a))clampBody(a,true);
+  if(!isHeld(b))clampBody(b,true);
+  return penetration;
+}
+function stepPhysics(dt){
+  const all=[...states.values()];let contact=0;
+  for(const s of all){
+    if(isHeld(s)){
+      if(performance.now()-drag.lastMove>80)s.vx=s.vy=0;
+      continue;
+    }
+    if(performance.now()<resizeUntil&&!drag){
+      const t=target(s);
+      // The expanding area gently pulls each artwork toward its relative position.
+      s.vx+=(t.x-s.x)*8*dt;s.vy+=(t.y-s.y)*8*dt;capVelocity(s);
+    }
+    s.x+=s.vx*dt;s.y+=s.vy*dt;
+    const friction=Math.exp(-FRICTION*dt);
+    s.vx*=friction;s.vy*=friction;
+    if(Math.hypot(s.vx,s.vy)<1.8)s.vx=s.vy=0;
+    clampBody(s,true);
+  }
+  for(let pass=0;pass<2;pass++){
+    contact=0;
+    for(let i=0;i<all.length;i++)for(let j=i+1;j<all.length;j++)
+      contact=Math.max(contact,collide(all[i],all[j],dt/2));
+  }
+  return contact>.45||all.some(s=>Math.hypot(s.vx,s.vy)>2);
+}
+function physicsTick(now){
+  physicsRAF=0;
+  if(mobile.matches){stopPhysics();return}
+  const dt=physicsLast?Math.max(.001,Math.min(.035,(now-physicsLast)/1000)):1/60;physicsLast=now;
+  const running=stepPhysics(dt);
+  for(const s of states.values()){place(s);updateLine(s)}
+  moved();
+  if(drag?.moved||now<resizeUntil||running&&now<motionUntil)physicsRAF=requestAnimationFrame(physicsTick);
+  else {physicsLast=0;for(const s of states.values())if(!isHeld(s))s.vx=s.vy=0}
+}
+function startPhysics(){
+  if(mobile.matches)return;
+  motionUntil=performance.now()+3200;
+  if(!physicsRAF){physicsLast=0;physicsRAF=requestAnimationFrame(physicsTick)}
+}
+function stopPhysics(){
+  if(physicsRAF)cancelAnimationFrame(physicsRAF);
+  physicsRAF=0;physicsLast=0;motionUntil=0;resizeUntil=0;
+  for(const s of states.values())s.vx=s.vy=0;
+}
+function beginDrag(ev,s){
+  if(mobile.matches||ev.button!==0||drag)return;
+  const now=performance.now();
+  s.vx=s.vy=0;
+  drag={id:s.e.id,pointerId:ev.pointerId,startX:ev.clientX,startY:ev.clientY,x:s.x,y:s.y,lastX:s.x,lastY:s.y,lastT:now,lastMove:now,moved:false};
+  s.art.setPointerCapture(ev.pointerId);
+}
+function dragMove(ev){
+  if(!drag||ev.pointerId!==drag.pointerId)return;
+  const s=states.get(drag.id),dx=(ev.clientX-drag.startX)/scale,dy=(ev.clientY-drag.startY)/scale;
+  if(!drag.moved&&Math.hypot(dx,dy)<4)return;
+  if(!drag.moved){drag.moved=true;s.art.classList.add("dragging");refreshActive()}
+  ev.preventDefault();
+  const now=performance.now(),dt=Math.max(.008,Math.min(.12,(now-drag.lastT)/1000));
+  s.x=drag.x+dx;s.y=drag.y+dy;clampBody(s,false);
+  const vx=(s.x-drag.lastX)/dt,vy=(s.y-drag.lastY)/dt;
+  s.vx=s.vx*.40+vx*.60;s.vy=s.vy*.40+vy*.60;capVelocity(s);
+  drag.lastX=s.x;drag.lastY=s.y;drag.lastT=now;drag.lastMove=now;
+  layoutDirty=true;place(s);updateLine(s);moved();startPhysics();
+}
+function endDrag(ev){
+  if(!drag||ev.pointerId!==drag.pointerId)return;
+  const s=states.get(drag.id),wasMoved=drag.moved;
+  const pause=Math.max(0,performance.now()-drag.lastMove);drag=null;
+  s.art.classList.remove("dragging");
+  if(wasMoved){
+    s.ignoreClick=true;setTimeout(()=>{s.ignoreClick=false},250);hoverId=null;
+    const retain=(ev.type==="pointercancel"||reduceMotion.matches)?0:Math.exp(-Math.max(0,pause-30)/120);
+    s.vx*=retain;s.vy*=retain;capVelocity(s,520);startPhysics();
+  }
+  refreshActive();moved();
+}
+function setDetailMedia(id){
+  const root=document.querySelector("#detail-media");
+  root.replaceChildren();
+  root.hidden=true;
+  const m=entryMedia[id];if(!m)return;
+  const frame=el("iframe","detail-player player-"+m.type);
+  const e=byId.get(id);
+  frame.title=(m.type==="youtube"?"YouTube":"SoundCloud")+" — "+e.title;
+  frame.referrerPolicy="strict-origin-when-cross-origin";
+  frame.allowFullscreen=true;
+  if(m.type==="youtube"){
+    const src=new URL("https://www.youtube-nocookie.com/embed/"+m.id);
+    src.searchParams.set("autoplay","0");
+    src.searchParams.set("rel","0");
+    if(m.start)src.searchParams.set("start",String(m.start));
+    frame.allow="encrypted-media; picture-in-picture; fullscreen";
+    frame.src=src.href;
+  }else{
+    const src=new URL("https://w.soundcloud.com/player/");
+    src.searchParams.set("url",m.url);
+    src.searchParams.set("auto_play","false");
+    src.searchParams.set("visual","false");
+    src.searchParams.set("color","#888888");
+    src.searchParams.set("show_comments","false");
+    src.searchParams.set("show_reposts","false");
+    frame.src=src.href;
+  }
+  root.append(frame);root.hidden=false;
+}
+function openDetail(id){
+  const e=byId.get(id);if(!e)return;selectedId=id;hoverId=null;refreshActive();
+  document.querySelector("#detail-meta").textContent=`2024.${e.date} / ${e.group}`;
+  const image=document.querySelector("#detail-image");image.src=e.image;image.alt=e.title;
+  document.querySelector("#detail-title").textContent=e.title;
+  setDetailMedia(id);
+  const tags=document.querySelector("#detail-tags");tags.textContent=e.tags.join(" / ");tags.hidden=!e.tags.length;
+  const text=document.querySelector("#detail-text");text.textContent=e.description;text.hidden=!e.description.trim();
+  const credits=document.querySelector("#detail-credits");credits.textContent=e.credits;credits.hidden=!e.credits.trim();
+  const link=document.querySelector("#detail-link");link.hidden=!/^https?:\/\//i.test(e.link);
+  if(!link.hidden){link.href=e.link;link.textContent=e.linkTitle||"link"}
+  if(!dialog.open)dialog.showModal();
+}
+document.addEventListener("pointermove",dragMove,{passive:false});document.addEventListener("pointerup",endDrag);document.addEventListener("pointercancel",endDrag);
+document.querySelector("#detail-close").addEventListener("click",()=>dialog.close());
+dialog.addEventListener("click",ev=>{if(ev.target===dialog){const r=dialog.getBoundingClientRect();if(ev.clientX<r.left||ev.clientX>r.right||ev.clientY<r.top||ev.clientY>r.bottom)dialog.close()}});
+dialog.addEventListener("close",()=>{const root=document.querySelector("#detail-media");root.replaceChildren();root.hidden=true;selectedId=null;hoverId=null;refreshActive()});
+reset.addEventListener("click",()=>{stopPhysics();drag=null;layoutDirty=false;resizeUntil=performance.now()+2000;for(const s of states.values())s.art.classList.remove("dragging");if(reduceMotion.matches){for(const s of states.values()){Object.assign(s,target(s));place(s);updateLine(s)}}else startPhysics();moved();activate(null)});
+prepare();fit();new ResizeObserver(fit).observe(wrap);
+const loadCovers=[...states.values()].map(s=>new Promise(resolve=>{
+  const im=s.art.querySelector('img');
+  const ready=()=>resolve(s);
+  if(im.complete)ready();else{im.addEventListener('load',ready,{once:true});im.addEventListener('error',ready,{once:true})}
+}));
+Promise.all(loadCovers).then(all=>{
+  for(const s of all){
+    const im=s.art.querySelector('img'),w=im.naturalWidth,h=im.naturalHeight;
+    if(w&&h){const f=s.e.nominal/Math.max(w,h);s.e.w=Math.round(w*f*100)/100;s.e.h=Math.round(h*f*100)/100;
+      s.mass=Math.max(.7,Math.min(2,s.e.w*s.e.h/7500));Object.assign(s.art.style,{width:s.e.w+'px',height:s.e.h+'px'})}
+  }
+  area=entries.reduce((v,e)=>v+e.w*e.h,0);maxArtWidth=Math.max(...entries.map(e=>e.w));
+  initialized=false;fit();
+});
+window.addEventListener("resize",fit);
+reduceMotion.addEventListener("change",syncDrift);syncDrift();
+window.addEventListener("load",updateAll);
+if(document.fonts)document.fonts.ready.then(fit);
+</script>
+</body>
+</html>
