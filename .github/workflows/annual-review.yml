@@ -1,0 +1,61 @@
+name: Generate annual review
+on:
+  schedule:
+    - cron: '19 15 * * *'
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      rebuild:
+        description: Request a Pages build even if the annual page exists
+        type: boolean
+        default: false
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: annual-review-generation
+  cancel-in-progress: false
+jobs:
+  annual:
+    runs-on: ubuntu-latest
+    env:
+      TZ: Asia/Tokyo
+      GH_TOKEN: ${{ github.token }}
+      REBUILD: ${{ inputs.rebuild || false }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create the current year's page if missing
+        shell: bash
+        run: |
+          year=$(date +%Y)
+          if [[ ! -f "$year/index.html" ]]; then
+            python3 - "$year" <<'PY'
+          from pathlib import Path
+          import re, sys
+          year = sys.argv[1]
+          source = Path('2027/index.html').read_text(encoding='utf-8')
+          for name, empty in [('portfolio-data', '[]'), ('portfolio-media', '{}')]:
+              source, count = re.subn(
+                  r'(<script id="' + name + r'" type="application/json">).*?(</script>)',
+                  lambda m: m[1] + empty + m[2], source, flags=re.S)
+              assert count == 1, name
+          source = source.replace('2027', year)
+          source = re.sub(r'(class="footer">)\d+ entr(?:y|ies)', r'\g<1>0 entries', source)
+          target = Path(year) / 'index.html'
+          target.parent.mkdir(exist_ok=True)
+          target.write_text(source, encoding='utf-8')
+          PY
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add "$year/index.html"
+            git commit -m "Create $year year in review"
+            git push origin HEAD:main
+            echo "Requesting Pages build for $year"
+            gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds"
+          elif [[ "$REBUILD" == true ]]; then
+            echo "Requesting Pages build for verification"
+            gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds"
+          else
+            echo "$year/index.html already exists; nothing to change."
+          fi
