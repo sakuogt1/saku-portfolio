@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f3f3f3">
+<title>2027 – Saku</title>
+<meta name="description" content="Saku – 2027 year in review. Works, productions and live performances.">
+<link rel="canonical" href="https://sakuogt.com/2027">
+<style>
+:root{--paper:#f3f3f3;--ink:#434343;--muted:#858585;--line:#bcbcbc;--active:#626262;--font:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",Arial,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--paper);color:var(--ink);font-family:var(--font);font-weight:400}
+button,a{-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:1px solid #707070;outline-offset:4px}
+a{color:inherit;text-decoration:none}
+#stage-wrap{position:relative;width:100%;overflow:hidden;min-height:100vh}
+#stage{position:absolute;left:0;top:0;width:100%;height:1000px;background:var(--paper);isolation:isolate}
+#masthead{position:absolute;left:32px;top:24px;z-index:3}
+.home{font-size:17.6px;font-weight:300;display:inline-block;line-height:1.4}
+.home:hover{text-decoration:underline;text-underline-offset:4px}
+.heading{display:flex;align-items:baseline;gap:23px;margin:7px 0 0;font-weight:300;white-space:nowrap}
+.year{font-size:44px;letter-spacing:-2px;line-height:1.1}
+.subheading{font-size:17px;font-weight:300}
+.controls{position:absolute;top:39px;right:44px;z-index:3;display:flex;align-items:center;gap:14px;color:var(--muted);font-size:12px}
+#reset-layout{border-bottom:1px solid transparent}
+#reset-layout:not(:disabled):hover{border-color:currentColor;color:var(--ink)}
+#reset-layout:disabled{opacity:.5;cursor:default}
+#connections{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:visible}
+.edge .edge-line{fill:none;stroke:var(--line);stroke-width:.78;stroke-linecap:round;stroke-linejoin:round;vector-effect:none}
+.edge .edge-hit{fill:transparent;stroke:none;pointer-events:fill;cursor:pointer}
+.edge circle{fill:#a6aaa9}
+.edge{transition:opacity 130ms ease}
+.edge.active .edge-line{stroke:var(--active);stroke-width:1.18}
+.edge.active circle{fill:var(--active);r:1.85}
+.group-heading{position:absolute;left:32px;z-index:2;white-space:nowrap}
+.group-heading h2{font-size:14.4px;font-weight:400;line-height:1.3;margin:0;display:inline;border-bottom:.8px solid var(--ink);padding-bottom:2px}
+.group-heading .count{font-size:13px;color:var(--muted);display:block;margin-top:9px}
+.entry{position:absolute;left:146px;height:24px;display:flex;align-items:center;gap:0;white-space:nowrap;z-index:2}
+.entry-date{width:50px;font-size:12px;color:#777;flex:none;font-variant-numeric:tabular-nums}
+.entry-label{display:inline-flex;align-items:baseline;gap:10px;line-height:1.05;text-align:left}
+.entry-title{font-size:14.4px;font-weight:400;line-height:1.2}
+.entry-tags{font-size:10px;color:var(--muted);line-height:1.3}
+.entry.active .entry-title{color:#222;text-decoration:underline;text-decoration-thickness:.6px;text-underline-offset:3px}
+.entry.active .entry-tags{color:#606060}
+.entry.dim{opacity:.48}
+.entry{transition:opacity 130ms ease;cursor:pointer}
+#artworks{position:absolute;inset:0;z-index:1;pointer-events:none}
+.artwork{display:block;position:absolute;pointer-events:auto;outline:0;cursor:grab;touch-action:none;user-select:none;transition:opacity 130ms ease;overflow:visible}
+.artwork.no-cover{border:1px solid #bcbcbc;background:transparent}
+.artwork img{display:block;width:100%;height:100%;border-radius:3px;object-fit:contain;pointer-events:none;user-select:none}
+.artwork.active{z-index:5}
+.artwork.active img{outline:1px solid #8e8e8e;outline-offset:3px}
+.artwork.dim{opacity:.35}
+#stage.drag-mode .artwork.dim{opacity:.72}
+.artwork.dragging{z-index:6;cursor:grabbing;opacity:1}
+.artwork:focus-visible img{outline:1px solid #777;outline-offset:3px}
+.mobile-art{display:none}
+.footer{position:absolute;left:44px;bottom:18px;color:var(--muted);font-size:12px;z-index:3}
+dialog{border:0;box-shadow:0 12px 60px #0002;background:var(--paper);color:var(--ink);padding:28px 30px;max-width:min(760px,calc(100vw - 36px));width:100%;max-height:calc(100dvh - 44px);overflow:auto;border-radius:3px}
+dialog::backdrop{background:rgba(30,30,30,.25);backdrop-filter:blur(2px)}
+.detail-top{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:18px;font-size:12px;color:var(--muted)}
+.detail-close{font-size:15px;color:var(--ink);padding:5px 0 5px 12px}
+.detail-close:hover{text-decoration:underline;text-underline-offset:3px}
+.detail-content{display:grid;grid-template-columns:minmax(140px,.9fr) minmax(0,1fr);gap:24px;align-items:start}
+.detail-visual{min-width:0;display:flex;flex-direction:column;gap:14px}
+.detail-image{width:100%;max-height:430px;object-fit:contain;object-position:top;border-radius:3px}
+.detail-media{width:100%;min-width:0}
+.detail-player{display:block;width:100%;border:0;background:transparent}
+.player-youtube{aspect-ratio:16/9;min-height:200px}
+.player-soundcloud{height:166px}
+.detail-title{font-weight:400;font-size:22px;line-height:1.4;margin:0 0 8px;white-space:normal}
+.detail-tags{color:var(--muted);font-size:12px;margin:0 0 16px}
+.detail-text,.detail-credits{font-size:13px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 16px}
+.detail-credits{color:#666}
+.detail-link{display:inline-block;font-size:14px;border-bottom:1px solid #999;padding-bottom:2px}
+.detail-link:hover{color:#111;border-color:#111}
+[hidden]{display:none!important}
+#stage.stacked #masthead{position:relative;left:0;top:0;margin:24px 20px 28px}
+#stage.stacked .controls{top:31px;right:20px}
+#stage.stacked #groups{position:relative;margin:0 20px;z-index:2}
+#stage.stacked .group{margin-bottom:20px}
+#stage.stacked .group-heading{position:static;display:flex;align-items:baseline;gap:10px;margin:0 0 8px}
+#stage.stacked .group-heading .count{display:inline;margin:0}
+#stage.stacked .entry{position:static;white-space:normal;height:auto;min-height:24px;display:grid;grid-template-columns:50px minmax(0,1fr);gap:0}
+#stage.stacked .entry-label{flex-wrap:wrap;gap:3px 10px;white-space:normal;line-height:1.25;min-width:0}
+#stage.stacked .entry-title{overflow-wrap:anywhere}
+#stage.stacked #connections{display:none}
+@media(max-width:760px){
+ .controls span{display:none}
+ .detail-content{grid-template-columns:1fr;gap:18px}
+ .detail-image{max-height:235px}
+ dialog{padding:20px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<!-- Matches the font declared by the main portfolio; the fallback works offline. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@300;400;500&display=swap">
+</head>
+<body>
+<main id="stage-wrap">
+  <div id="stage">
+    <header id="masthead"><a class="home" href="/" aria-label="Saku portfolio home">Saku</a><h1 class="heading"><span class="year">2027</span><span class="subheading">year in review</span></h1></header>
+    <div class="controls"><span>drag or flick images</span><button id="reset-layout" type="button" disabled>reset layout</button></div>
+    <svg id="connections" aria-hidden="true"></svg>
+    <div id="groups"></div><div id="artworks"></div>
+    <footer class="footer">1 entries</footer>
+  </div>
+</main>
+<dialog id="detail" aria-labelledby="detail-title">
+  <div class="detail-top"><span id="detail-meta"></span><button type="button" id="detail-close" class="detail-close" aria-label="Close details">close ×</button></div>
+  <div class="detail-content">
+    <div class="detail-visual">
+      <img id="detail-image" class="detail-image" alt="">
+      <div id="detail-media" class="detail-media" hidden></div>
+    </div>
+    <div>
+      <h2 id="detail-title" class="detail-title"></h2>
+      <p id="detail-tags" class="detail-tags"></p>
+      <p id="detail-text" class="detail-text"></p>
+      <p id="detail-credits" class="detail-credits"></p>
+      <a id="detail-link" class="detail-link" target="_blank" rel="noopener noreferrer" hidden></a>
+    </div>
+  </div>
+</dialog>
+<script id="portfolio-data" type="application/json">[{"id":"w01","title":"draw(tokyo); #5","date":"03.07","group":"live","tags":["collaborate"],"image":"/webp%20cover%20art/HaswXrxaIAEPt9I.webp","description":"オーディオビジュアルなクラブイベント\ndraw(tokyo); #5にozm_sisとして出演します","credits":"[Audio/Visual]\nelectric catfish https://x.com/_s4nt4 × https://x.com/braveeeeen\nozm_sis https://x.com/ozm_sis\nさざれ場運営一同 https://x.com/sazareba\n\n[Audio]\n0b5vr https://x.com/0b5vr\nAkihiko Matsumoto https://x.com/akihiko_japan\nbassmicrobe https://x.com/bassmicrobe\nHiroki Matsui https://x.com/hiroki_mtplc\nMi7s3 https://x.com/minase0402\nMöBIUS https://x.com/MOBIUS_music_dj\nphritz https://x.com/phritzmusic\nRIKUPI-X https://x.com/RIKUPI_vrc\nSHIRIA@ https://x.com/shiriajp\nymg https://x.com/ymgmcmc\nyomo https://x.com/yomomomo_vrc\nyoxtellar https://x.com/yoxtellar\n\n[Visual]\naratanagara https://x.com/aratanagara\nAyano https://x.com/AYANO_TFT\nbutadiene https://x.com/butadiene121\nEnde https://x.com/Ende_VRC\nMasanori Yoshii https://x.com/MasanoriYoshii\nRyo Takei https://x.com/ryotakei_\nSaina https://x.com/SainaKey\nshirasuna https://x.com/shirasuna\nshoch0922 https://x.com/shoch0922\nsoonda https://x.com/soondapkpk\nSyoronpo. https://x.com/yamucyaoishii\nwonyu https://x.com/W0NYV\n米田 https://x.com/sekizuihan","link":"https://draw-tokyo5.peatix.com/","linkTitle":"ticket","x":800,"y":300,"w":76,"h":76,"rowY":124,"bendX":630,"nx":0.5,"ny":0.45,"nb":0.45,"rate":3,"nominal":76}]</script>
+<script id="portfolio-media" type="application/json">{}</script>
+<script src="/year-review.js" defer></script>
+</body>
+</html>
