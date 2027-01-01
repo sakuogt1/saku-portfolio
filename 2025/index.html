@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f3f3f3">
+<title>2025 – Saku</title>
+<meta name="description" content="Saku – 2025 year in review. Works, productions and live performances.">
+<link rel="canonical" href="https://sakuogt.com/2025">
+<style>
+:root{--paper:#f3f3f3;--ink:#434343;--muted:#858585;--line:#bcbcbc;--active:#626262;--font:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",Arial,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--paper);color:var(--ink);font-family:var(--font);font-weight:400}
+button,a{-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:1px solid #707070;outline-offset:4px}
+a{color:inherit;text-decoration:none}
+#stage-wrap{position:relative;width:100%;overflow:hidden;min-height:100vh}
+#stage{position:absolute;left:0;top:0;width:100%;height:1000px;background:var(--paper);isolation:isolate}
+#masthead{position:absolute;left:32px;top:24px;z-index:3}
+.home{font-size:17.6px;font-weight:300;display:inline-block;line-height:1.4}
+.home:hover{text-decoration:underline;text-underline-offset:4px}
+.heading{display:flex;align-items:baseline;gap:23px;margin:7px 0 0;font-weight:300;white-space:nowrap}
+.year{font-size:44px;letter-spacing:-2px;line-height:1.1}
+.subheading{font-size:17px;font-weight:300}
+.controls{position:absolute;top:39px;right:44px;z-index:3;display:flex;align-items:center;gap:14px;color:var(--muted);font-size:12px}
+#reset-layout{border-bottom:1px solid transparent}
+#reset-layout:not(:disabled):hover{border-color:currentColor;color:var(--ink)}
+#reset-layout:disabled{opacity:.5;cursor:default}
+#connections{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:visible}
+.edge .edge-line{fill:none;stroke:var(--line);stroke-width:.78;stroke-linecap:round;stroke-linejoin:round;vector-effect:none}
+.edge .edge-hit{fill:transparent;stroke:none;pointer-events:fill;cursor:pointer}
+.edge circle{fill:#a6aaa9}
+.edge{transition:opacity 130ms ease}
+.edge.active .edge-line{stroke:var(--active);stroke-width:1.18}
+.edge.active circle{fill:var(--active);r:1.85}
+.group-heading{position:absolute;left:32px;z-index:2;white-space:nowrap}
+.group-heading h2{font-size:14.4px;font-weight:400;line-height:1.3;margin:0;display:inline;border-bottom:.8px solid var(--ink);padding-bottom:2px}
+.group-heading .count{font-size:13px;color:var(--muted);display:block;margin-top:9px}
+.entry{position:absolute;left:146px;height:24px;display:flex;align-items:center;gap:0;white-space:nowrap;z-index:2}
+.entry-date{width:50px;font-size:12px;color:#777;flex:none;font-variant-numeric:tabular-nums}
+.entry-label{display:inline-flex;align-items:baseline;gap:10px;line-height:1.05;text-align:left}
+.entry-title{font-size:14.4px;font-weight:400;line-height:1.2}
+.entry-tags{font-size:10px;color:var(--muted);line-height:1.3}
+.entry.active .entry-title{color:#222;text-decoration:underline;text-decoration-thickness:.6px;text-underline-offset:3px}
+.entry.active .entry-tags{color:#606060}
+.entry.dim{opacity:.48}
+.entry{transition:opacity 130ms ease;cursor:pointer}
+#artworks{position:absolute;inset:0;z-index:1;pointer-events:none}
+.artwork{display:block;position:absolute;pointer-events:auto;outline:0;cursor:grab;touch-action:none;user-select:none;transition:opacity 130ms ease;overflow:visible}
+.artwork img{display:block;width:100%;height:100%;border-radius:3px;object-fit:contain;pointer-events:none;user-select:none}
+.artwork.active{z-index:5}
+.artwork.active img{outline:1px solid #8e8e8e;outline-offset:3px}
+.artwork.dim{opacity:.35}
+#stage.drag-mode .artwork.dim{opacity:.72}
+.artwork.dragging{z-index:6;cursor:grabbing;opacity:1}
+.artwork:focus-visible img{outline:1px solid #777;outline-offset:3px}
+.mobile-art{display:none}
+.footer{position:absolute;left:44px;bottom:18px;color:var(--muted);font-size:12px;z-index:3}
+dialog{border:0;box-shadow:0 12px 60px #0002;background:var(--paper);color:var(--ink);padding:28px 30px;max-width:min(760px,calc(100vw - 36px));width:100%;max-height:calc(100dvh - 44px);overflow:auto;border-radius:3px}
+dialog::backdrop{background:rgba(30,30,30,.25);backdrop-filter:blur(2px)}
+.detail-top{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:18px;font-size:12px;color:var(--muted)}
+.detail-close{font-size:15px;color:var(--ink);padding:5px 0 5px 12px}
+.detail-close:hover{text-decoration:underline;text-underline-offset:3px}
+.detail-content{display:grid;grid-template-columns:minmax(140px,.9fr) minmax(0,1fr);gap:24px;align-items:start}
+.detail-visual{min-width:0;display:flex;flex-direction:column;gap:14px}
+.detail-image{width:100%;max-height:430px;object-fit:contain;object-position:top;border-radius:3px}
+.detail-media{width:100%;min-width:0}
+.detail-player{display:block;width:100%;border:0;background:transparent}
+.player-youtube{aspect-ratio:16/9;min-height:200px}
+.player-soundcloud{height:166px}
+.detail-title{font-weight:400;font-size:22px;line-height:1.4;margin:0 0 8px;white-space:normal}
+.detail-tags{color:var(--muted);font-size:12px;margin:0 0 16px}
+.detail-text,.detail-credits{font-size:13px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 16px}
+.detail-credits{color:#666}
+.detail-link{display:inline-block;font-size:14px;border-bottom:1px solid #999;padding-bottom:2px}
+.detail-link:hover{color:#111;border-color:#111}
+[hidden]{display:none!important}
+#stage.stacked #masthead{position:relative;left:0;top:0;margin:24px 20px 28px}
+#stage.stacked .controls{top:31px;right:20px}
+#stage.stacked #groups{position:relative;margin:0 20px;z-index:2}
+#stage.stacked .group{margin-bottom:20px}
+#stage.stacked .group-heading{position:static;display:flex;align-items:baseline;gap:10px;margin:0 0 8px}
+#stage.stacked .group-heading .count{display:inline;margin:0}
+#stage.stacked .entry{position:static;white-space:normal;height:auto;min-height:24px;display:grid;grid-template-columns:50px minmax(0,1fr);gap:0}
+#stage.stacked .entry-label{flex-wrap:wrap;gap:3px 10px;white-space:normal;line-height:1.25;min-width:0}
+#stage.stacked .entry-title{overflow-wrap:anywhere}
+#stage.stacked #connections{display:none}
+@media(max-width:760px){
+ .controls span{display:none}
+ .detail-content{grid-template-columns:1fr;gap:18px}
+ .detail-image{max-height:235px}
+ dialog{padding:20px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<!-- Matches the font declared by the main portfolio; the fallback works offline. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@300;400;500&display=swap">
+</head>
+<body>
+<main id="stage-wrap">
+  <div id="stage">
+    <header id="masthead"><a class="home" href="/" aria-label="Saku portfolio home">Saku</a><h1 class="heading"><span class="year">2025</span><span class="subheading">year in review</span></h1></header>
+    <div class="controls"><span>drag or flick images</span><button id="reset-layout" type="button" disabled>reset layout</button></div>
+    <svg id="connections" aria-hidden="true"></svg>
+    <div id="groups"></div><div id="artworks"></div>
+    <footer class="footer">27 entries</footer>
+  </div>
+</main>
+<dialog id="detail" aria-labelledby="detail-title">
+  <div class="detail-top"><span id="detail-meta"></span><button type="button" id="detail-close" class="detail-close" aria-label="Close details">close ×</button></div>
+  <div class="detail-content">
+    <div class="detail-visual">
+      <img id="detail-image" class="detail-image" alt="">
+      <div id="detail-media" class="detail-media" hidden></div>
+    </div>
+    <div>
+      <h2 id="detail-title" class="detail-title"></h2>
+      <p id="detail-tags" class="detail-tags"></p>
+      <p id="detail-text" class="detail-text"></p>
+      <p id="detail-credits" class="detail-credits"></p>
+      <a id="detail-link" class="detail-link" target="_blank" rel="noopener noreferrer" hidden></a>
+    </div>
+  </div>
+</dialog>
+<script id="portfolio-data" type="application/json">[{"id":"w01","title":"Sound Trace","date":"01.19","group":"personal work","tags":["exhibition"],"image":"/webp%20cover%20art/%E3%82%A4%E3%83%A1%E3%83%BC%E3%82%B8.webp","description":"シンセサイザーを操作しながらサウンドウォークを行うパフォーマンス・アート作品の制作を行いました。サウンドウォークを行う中で聞こえた音を8つのサイン波のオシレータにて即興的に再演していくことで、演奏者の主観的な音の聞こえ方のアーカイブを行おうと考えました。その中で、シンセサイザーの操作にはAbleton LiveとMax for Live、またそれらにMIDIコントローラをアサインする形で行いました。\n※ ブラウザはsafari推奨　満足に音が鳴らない場合はご使用ブラウザのサウンド設定をお確かめください","credits":"2024年度　卒業研究","link":"https://sakuogita.github.io/sound_trace/","linkTitle":"\"Sound Trace\" archive","rowY":124,"nx":0.16981786894842515,"ny":0.0232719823433924,"nb":0.45596528205909453,"nominal":75.29,"w":75.29,"h":75.29,"x":676.4180410267913,"y":113.96318940603544},{"id":"w02","title":"縫製","date":"04.26","group":"personal work","tags":["doujin","original","vocaloid"],"image":"/webp%20cover%20art/%E3%82%A6%E3%82%BD%E3%81%AE%E3%81%A4%E3%81%A5%E3%81%8D%E3%81%8B%E3%81%9Fjacket.webp","description":"THE VOC@LOID M@STER 59\ncompilation album『ウソのつづきかた』収録曲","credits":"music, lyrics: Saku\nvocal: 重音テト / 初音ミク\nmastering : ブブゼラ（コンピ収録版）","link":"https://x.com/usonotsukikata","linkTitle":"ウソのつきかた(X)","rowY":148,"nx":0.6931100472056628,"ny":0.07098136972789801,"nb":0.5342524830043763,"nominal":73.25,"w":73.25,"h":73.25,"x":911.8995212425482,"y":142.58882183673882},{"id":"w03","title":"春風","date":"04.27","group":"personal work","tags":["doujin","original","vocaloid"],"image":"/webp%20cover%20art/walk%20with.webp","description":"THE VOC@LOID M@STER 59\ncompilation album『Walk with (   )』収録曲","credits":"music, lyrics: Saku\nvocal: 足立レイ, 初音ミク","link":"https://booth.pm/ja/items/6902440","linkTitle":"BOOTH","rowY":172,"nx":0.379216356875098,"ny":0.07770923074319536,"nb":0.7021788226799678,"nominal":90.66,"w":90.66,"h":90.66,"x":770.6473605937941,"y":146.62553844591721},{"id":"w04","title":"water studies vol.0 (miku)","date":"05.09","group":"personal work","tags":["original","exhibition"],"image":"/webp%20cover%20art/waterstudies.webp","description":"ANIMA Production 2025 春季展示会にて、水中環境に合わせた合成音声音楽作品を制作いたしました。","credits":"vocal: 初音ミク\n\nat 大橋キャンパスデザインコモン2F","link":"https://youtu.be/qFx3hdd1A1Q","linkTitle":"展示作品 archive","rowY":196,"nx":0.015,"ny":0.11493786857606514,"nb":0.07368911669179284,"nominal":81.69,"w":81.69,"h":81.69,"x":606.75,"y":168.96272114563908},{"id":"w05","title":"芯","date":"08.23","group":"personal work","tags":["original","collaborate","vocaloid"],"image":"/webp%20cover%20art/%E8%8A%AF%E3%82%A2%E3%83%BC%E3%83%88%E3%83%AF%E3%83%BC%E3%82%AF.webp","description":"the vocaloid collection2025 summer top100部門, \nvocaduo2025 参加曲","credits":"music,lyrics: Saku\nvocal: 初音ミク\nvideo director: Sorao Sakimura\n\n-vocaduo ver-\nmusic - Saku\nartwork - van\nmovie - 佐藤乃子\nvo - ₁₀₄は₆番線","link":"https://youtu.be/gvghKz0AT34?si=7pFXUUx0KyJqAi47","linkTitle":"vocaduo参加作品　(feat.₁₀₄は₆番線)","rowY":220,"nx":0.6795452357105186,"ny":0.15670191982204004,"nb":0.2109443286257231,"nominal":85.46,"w":85.46,"h":85.46,"x":905.7953560697333,"y":194.02115189322404},{"id":"w06","title":"孤立された部屋にて","date":"11.13","group":"personal work","tags":["exhibition"],"image":"/webp%20cover%20art/IMG_7721_Original.webp","description":"芸術工学府　2025年度 芸術実践特論展　に参加いたしました\n\n[caption]\n20世紀の脳科学者であるジョン・ C・リリーは、水を扱った心理療法や心理実験を数多く行った。アイソレーション・タンクやイルカとのコミュニケーション、さらには幻覚物質などを用いた心のコントロールに関する実験が挙げられるが、自身を実験体としたこれらの研究や証言は、厳格さを欠いているとし科学界から批判されることとなった。　本作では、水中の聴音を行うハイドロフォンを用いて、水中と空気中での音の断絶により、リリーの言説の孤立を表した。 ","credits":"at 大橋キャンパス多次元デザイン実験棟 2Fスタジオ203","link":"","linkTitle":"","rowY":244,"nx":0.3319783934030362,"ny":0.21805437208546055,"nb":0.5928948956575939,"nominal":89.5,"w":89.5,"h":89.5,"x":749.3902770313663,"y":230.83262325127632},{"id":"w07","title":"heart works - Album","date":"11.15","group":"personal work","tags":["original","vocaloid"],"image":"/webp%20cover%20art/heart%20works.webp","description":"1st album\n1. intra\n2. ピュアー\n3. ビジブル\n4. 縫製\n5. 芯\n6. 雨予報\n7. キャラクター -heart works ver-","credits":"all music, lyrics, arrangement: Saku\ncover art & video: egg eye\nvocal: miku\nM3 co-arrangement: すずめのめ\nM7 based on: サタスコ","link":"https://big-up.style/2UFhjD10vI","linkTitle":"stream","rowY":268,"nx":0.8434639610288286,"ny":0.25417466301248975,"nb":0.5563207290632012,"nominal":109,"w":109,"h":109,"x":979.5587824629729,"y":252.50479780749384},{"id":"w08","title":"サタスコ - delight","date":"11.29","group":"personal work","tags":["doujin","collaborate","vocaloid"],"image":"/webp%20cover%20art/%E5%A4%9A%E9%87%8D%E5%90%88%E6%88%90%E9%9F%B3%E5%A3%B0_%E3%82%B8%E3%83%A3%E3%82%B1%E3%83%83%E3%83%88.webp","description":"サタスコは、Saku, タチマナユ, すずめのめ, コサメガによるユニットです\n\nTHE VOC@LOID M@STER 61\ncompilation album『多重合成音声』収録曲","credits":"music, lyrics: サタスコ\nvocal: 初音ミク","link":"https://linkco.re/7zCapMr2?lang=en","linkTitle":"stream","rowY":292,"nx":0.4940805258698428,"ny":0.2682665242385364,"nb":0.256934170163696,"nominal":72.62,"w":72.62,"h":72.62,"x":822.3362366414292,"y":260.95991454312184},{"id":"w09","title":"天体観測","date":"12.05","group":"personal work","tags":["original","collaborate","award"],"image":"/webp%20cover%20art/ReC%E2%99%AAST%E3%83%AD%E3%82%B4.webp","description":"ReC♪ST 第11回 学生の制作する音楽録音作品コンテストにて優秀企画制作賞を受賞いたしました。本作品は、24.2chのサラウンド構成のアンビエント音楽となっており、天体観測の実体験を基に形作られています。","credits":"music: Saku\nrecording / mixing engineer: KUSHIRO Renta","link":"https://www.jas-audio.or.jp/events_cat/recording-contest","linkTitle":"受賞結果一覧","rowY":316,"nx":0.15262950358956862,"ny":0.31653322629704733,"nb":0.3627661196411093,"nominal":90.77,"w":90.77,"h":90.77,"x":668.6832766153059,"y":289.91993577822836},{"id":"w10","title":"サタスコ - transferred","date":"12.16","group":"personal work","tags":["original","collaborate","vocaloid"],"image":"/webp%20cover%20art/jacket%20small.webp","description":"サタスコは、Saku, タチマナユ, すずめのめ, コサメガによるユニットです","credits":"music, lyrics: サタスコ\nvocal: 初音ミク\ncover art: すずめのめ","link":"https://linkco.re/hdX4nRRE?lang=en","linkTitle":"stream","rowY":340,"nx":0.7156108895040523,"ny":0.3446086494761647,"nb":0.740755446619657,"nominal":82.97,"w":82.97,"h":82.97,"x":922.0249002768235,"y":306.76518968569883},{"id":"w11","title":"Kizuna AI - Hello, Morning (CDs Rework)","date":"01.27","group":"client work","tags":["remix","collaborate"],"image":"/webp%20cover%20art/HM_Jacket.webp","description":"remixに一部参加させていただきました","credits":"sound\nsober bear,  Saku,  higma,  なみぐる,  Namitape,  すずめのめ,  factal,  三面相,  マサラダ,  長谷川迷子,  MIDy,  原口沙輔\n\nvideo\nmelonade ,  木葉はづく,  HIRO,  おし怪,   Bivi,  mintoll,  マサラダ\n\nanimation\nえいりな刃物\n\nclarinet, bass clarinet\nなみぐる\n\nsound texture\nfactal\n\njacket, thumbnail\n木葉はづく\n\nmix mastering\n原口沙輔\n\noriginal prod.\nNor","link":"https://youtu.be/4byaJ9w47uU?si=0bfHfkc8Tyu9-Xy3","linkTitle":"original","rowY":384,"nx":0.3951455369743698,"ny":0.3831562699830411,"nb":0.4296597976375726,"nominal":87.18,"w":87.18,"h":87.18,"x":777.8154916384665,"y":329.8937619898246},{"id":"w12","title":"天動説","date":"02.21","group":"client work","tags":["award"],"image":"/webp%20cover%20art/houkou3_sq.webp","description":"音効を担当させていただいたアニメーション作品『天動説』が、cygamesクリエイティブコンテスト 審査員賞を受賞いたしました","credits":"produced by ほ〜こう\nsound: Saku","link":"https://x.com/Cygames_PR/status/1892771226390819307?s=20","linkTitle":"受賞作品 (X)","rowY":408,"nx":0.9509752076318985,"ny":0.4321303604884545,"nb":0.693466178596784,"nominal":82.69,"w":82.69,"h":82.69,"x":1027.9388434343543,"y":359.2782162930727},{"id":"w13","title":"Reflective","date":"03.23","group":"client work","tags":["original","vocaloid"],"image":"/webp%20cover%20art/lite%20to.flac_jacket%E5%AE%8C%E6%88%90.webp","description":"テトライブ2025\n会場限定compilation album 『lite to.flac』収録曲","credits":"music: Saku, 重音テト\nmastering : 原口沙輔\nproduced by CDs","link":"https://x.com/tetolive2026","linkTitle":"X","rowY":432,"nx":0.6027227612853497,"ny":0.4658109311331862,"nb":0.6942246975867008,"nominal":88.25,"w":88.25,"h":88.25,"x":871.2252425784075,"y":379.48655867991175},{"id":"w14","title":"花譜 - ホワイトブーケ (Saku Remix)","date":"07.16","group":"client work","tags":["remix"],"image":"/webp%20cover%20art/guwaganma.webp","description":"花譜 4th Remix Album「寓話γ」収録曲","credits":"music, lyrics: Neuron\nvocal: 花譜","link":"https://PHENOMENON-RECORD.lnk.to/KAF_Fable","linkTitle":"stream","rowY":456,"nx":0.2522129242869272,"ny":0.4949241714896012,"nb":0.5123684521877524,"nominal":83.39,"w":83.39,"h":83.39,"x":713.4958159291173,"y":396.9545028937607},{"id":"w15","title":"TUNE","date":"08.20","group":"client work","tags":["exhibition"],"image":"/webp%20cover%20art/TUNE_OST_Jacket.webp","description":"2025大阪・関西万博\n2025.08.20-31の期間でフューチャーライフビレッジ内FLEエリアにて展開される、短編アニメーション『TUNE（治雲）― 2050年の豪雨制御』の音楽・音響を担当いたしました","credits":"原作: 津久井五月 \n企画: 豪雨制御プロジェクト、株式会社ロフトワーク\n監督・制作: 崎村宙央\n脚本・絵コンテ: 崎村宙央 \nキャラクターデザイン: Kero \nアニメーター: 崎村宙央、Kero、深田美晴 \n美術: Kero \n3Dアーティスト: Kero、奥大智 \nコンポジター: 崎村宙央 \nタイトルデザイン: 山﨑涼光 \n音楽・音響: Saku \n声の出演: 髙井優作、小野智弘","link":"https://rain-c.dpri.kyoto-u.ac.jp/expo2025/","linkTitle":"豪雨制御プロジェクトについて","rowY":480,"nx":0.754832717555969,"ny":0.5298647930003314,"nb":0.33150505274634895,"nominal":78.86,"w":78.86,"h":78.86,"x":939.674722900186,"y":417.91887580019886},{"id":"w16","title":"フレンドコード","date":"10.15","group":"client work","tags":["original","collaborate"],"image":"/webp%20cover%20art/friendcode.webp","description":"クリエイティブテックレーベル『THE LUV BUGS』オリジナル楽曲\n2025.11.05 Kogane氏によるremixも公開","credits":"music, lyrics: Saku\nvocal: somunia\nrecording engineer: Yaca\nmixing engineer (+ dolby atmos): KUSHIRO Renta\nmovie: Sorao Sakimura\ntechnical artist: Toshime\nproduced by: THE LUV BUGS","link":"https://theluvbugs.lnk.to/friendcode","linkTitle":"stream","rowY":504,"nx":0.4403283969088774,"ny":0.5795037251956666,"nb":0.2843303197159091,"nominal":77.22,"w":77.22,"h":77.22,"x":798.1477786089948,"y":447.7022351174},{"id":"w17","title":"osmosis vol.1","date":"03.15","group":"live","tags":["collaborate","vocaloid"],"image":"/webp%20cover%20art/osmo2_a1_02-1.webp","description":"九州大学芸術工学部に在籍中の学生を中心に2024年より活動するオーディオ・ヴィジュアルイベント／コミュニティ\n\n初音ミクの声を用いたライブパフォーマンスと自身の音楽作品を組み合わせ、4chサラウンド環境に合わせたライブパフォーマンスを行いました。","credits":"Saku + 崎村宙央\n\nat 大橋キャンパス多次元デザイン実験棟 多次元ホール","link":"https://www.instagram.com/ozm_sis/","linkTitle":"Instagram","rowY":548,"nx":0.07209509291609106,"ny":0.599651476431858,"nb":0.3483860941263444,"nominal":85.87,"w":85.87,"h":85.87,"x":632.442791812241,"y":459.7908858591148},{"id":"w18","title":"ボカつくば vol.8","date":"03.22","group":"live","tags":["vocaloid"],"image":"/webp%20cover%20art/%E3%83%9C%E3%82%AB%E3%81%A4%E3%81%8F%E3%81%B0.webp","description":"DJとして出演させていただきました","credits":"at Club OctBaSS","link":"https://twipla.jp/events/662181","linkTitle":"event info","rowY":572,"nx":0.6876426390467516,"ny":0.6582991682264583,"nb":0.5082374723329742,"nominal":82.85,"w":82.85,"h":82.85,"x":909.4391875710382,"y":494.97950093587497},{"id":"w19","title":"ozm_sis Practical Meeting","date":"05.20","group":"live","tags":["vocaloid"],"image":"/webp%20cover%20art/GrI-Y8UXkAAxwWP.webp","description":"九州大学芸術工学部に在籍中の学生を中心に2024年より活動するオーディオ・ヴィジュアルイベント／コミュニティ\n\n「合成音声の表現」というテーマにて、トークを行いました","credits":"at 大橋キャンパス 芸術工学図書館1F","link":"https://x.com/ozm_sis","linkTitle":"X","rowY":596,"nx":0.2850047191110936,"ny":0.6813938178636844,"nb":0.34184571792903995,"nominal":76.68,"w":76.68,"h":76.68,"x":728.2521235999922,"y":508.8362907182106},{"id":"w20","title":"Vocaloid Circulation vol.4","date":"06.07","group":"live","tags":["vocaloid"],"image":"/webp%20cover%20art/%E3%83%9C%E3%82%AB%E3%82%B5%E3%82%AFjpeg.webp","description":"DJとして出演させていただきました","credits":"at なんばMILULARI","link":"https://twipla.jp/events/676116","linkTitle":"event info","rowY":620,"nx":0.917608739908146,"ny":0.7223929566559812,"nb":0.5376057028517075,"nominal":85.06,"w":85.06,"h":85.06,"x":1012.9239329586657,"y":533.4357739935888},{"id":"w21","title":"ozm_sis vol.2","date":"07.26","group":"live","tags":["collaborate"],"image":"/webp%20cover%20art/ozm-2_x_20250701_0.webp","description":"九州大学芸術工学部に在籍中の学生を中心に2024年より活動するオーディオ・ヴィジュアルイベント／コミュニティ\n\n即興的なレコーディング素材を組み合わせ、音楽と映像をカットアップしながら構築するパフォーマンスを行いました。","credits":"Saku + 崎村宙央\n\nat Artist Cafe Fukuoka Grand Studio (元舞鶴中学校 体育館)","link":"https://www.instagram.com/ozm_sis/","linkTitle":"Instagram","rowY":644,"nx":0.4706475331726485,"ny":0.7496367555933422,"nb":0.1719061708990182,"nominal":80.43,"w":80.43,"h":80.43,"x":811.7913899276919,"y":549.7820533560052},{"id":"w22","title":"Konton Fes 2025","date":"08.16","group":"live","tags":["collaborate"],"image":"/webp%20cover%20art/kontonfes.webp","description":"芸術工学部　OB/OG 交流企画 『Konton Fes 2025』にて、\nozm_sisからライブパフォーマンスを行いました","credits":"ozm_sis members\nTaisei Goto & Tomohiro Hayashi (1:51:37-)\nTao Yamamoto & Saku (2:00:43-)\n\nat 大橋キャンパス多次元デザイン実験棟 多次元ホール","link":"https://geiko.app/2025/08/09/konton-fes-2025/","linkTitle":"event info","rowY":668,"nx":0.15109074961976393,"ny":0.8049218218561166,"nb":0.2696860636290829,"nominal":72.22,"w":72.22,"h":72.22,"x":667.9908373288938,"y":582.95309311367},{"id":"w23","title":"NIGHT HIKE Mid 2025","date":"08.23","group":"live","tags":[],"image":"/webp%20cover%20art/nighthikemid2025.webp","description":"DJとして出演させていただきました","credits":"at clubasia lounge","link":"https://tribalcon.zaiko.io/e/night-hike-mid-2025","linkTitle":"event info","rowY":692,"nx":0.7707241263495117,"ny":0.8234056354295434,"nb":0.17094914992726565,"nominal":75.27,"w":75.27,"h":75.27,"x":946.8258568572803,"y":594.043381257726},{"id":"w24","title":"THE LUV BUGS vol.3","date":"11.08","group":"live","tags":["collaborate"],"image":"/webp%20cover%20art/luvbugs3.webp","description":"DJとして出演させていただきました","credits":"guest act: somunia\nVJ: osirasekita\n\nat 渋谷WOMB","link":"https://theluvbugs.xyz/","linkTitle":"the luv bugs info","rowY":716,"nx":0.4054944675194039,"ny":0.8779075751363331,"nb":0.2704619450828053,"nominal":89.25,"w":89.25,"h":89.25,"x":782.4725103837318,"y":626.7445450817999},{"id":"w25","title":"Departure from The Moon 002","date":"11.22","group":"live","tags":["vocaloid"],"image":"/webp%20cover%20art/DfTM.webp","description":"ライブに出演させていただきました","credits":"at 下北沢SPREAD\n\nlive-\nHVNC\nSaku\nタチマナユ\n\nmovie-\nil\nWa!ter\n\ndj-\nお柴鉱脈\npanta rhei\n\nvj / Ni\n\nstaging / DfTM\nflyer / naco gotoh\nmovie / takuro shichi","link":"https://x.com/nacogotoh/status/1972587302829621512","linkTitle":"event info (X)","rowY":740,"nx":0.9310180724961329,"ny":0.911596228271028,"nb":0.6801738054220415,"nominal":74.86,"w":74.86,"h":74.86,"x":1018.9581326232599,"y":646.9577369626169},{"id":"w26","title":"足の踏み場 - Beings Per Module","date":"12.07","group":"live","tags":["client work"],"image":"/webp%20cover%20art/bpm1.webp","description":"Maltine Records 20th Anniversary 20 Hour Event「CITY」\n\n劇団ユニット「足の踏み場」による新作ライブパフォーマンス劇『Beings Per Module』\n\n心拍数と楽曲BPMの紐付けにまつわるシステムの一部実装を担当いたしました。","credits":"🕺Performance : 足の踏み場 (yuzuki, abelest)\n🎤Live Performance in Play : abelest\n❤️BPM Control (via Heart Rate) : yuzuki\n🫀Biosignal-to-OSC Engineering : \n・Saku \n・Tao Yamamoto ","link":"https://maltine20.net/","linkTitle":"Maltine Records 20th Anniversary 20 Hour Event「CITY」","rowY":764,"nx":0.6867970298959146,"ny":0.9356187468469839,"nb":0.6887298891930187,"nominal":87.05,"w":87.05,"h":87.05,"x":909.0586634531616,"y":661.3712481081903},{"id":"w27","title":"ozm_sis vol.3","date":"12.07","group":"live","tags":["collaborate","vocaloid"],"image":"/webp%20cover%20art/ozm-3_x_20251119_1.webp","description":"九州大学芸術工学部に在籍中の学生を中心に2024年より活動するオーディオ・ヴィジュアルイベント／コミュニティ\n\nAbleton LiveとMaxによる音の操作と、360°映像 × リアルタイムのカメラ操作によるVJを扱い、ライブパフォーマンスを行いました。","credits":"Saku, Sorao Sakimura & Toshime\n\nat 大橋キャンパス多次元デザイン実験棟 多次元ホール","link":"https://www.instagram.com/ozm_sis/","linkTitle":"Instagram","rowY":788,"nx":0.1570591039597788,"ny":0.9818064391985105,"nb":0.2544712250552745,"nominal":79.96,"w":79.96,"h":79.96,"x":670.6765967819005,"y":689.0838635191063}]</script>
+<script>
+"use strict";
+const entries=JSON.parse(document.querySelector("#portfolio-data").textContent);
+const entryMedia={"w02":{"type":"soundcloud","url":"https://soundcloud.com/sakuogt/feng-zhi-4"},"w04":{"type":"youtube","id":"ozMSoc64IyA"},"w05":{"type":"youtube","id":"i9_WergmOqc"},"w07":{"type":"youtube","id":"DNyEzH137N8"},"w08":{"type":"soundcloud","url":"https://soundcloud.com/satasuko/delight"},"w10":{"type":"soundcloud","url":"https://soundcloud.com/satasuko/transferred"},"w11":{"type":"youtube","id":"Y_MLRgQZRig"},"w14":{"type":"youtube","id":"gi6hV26CQhg"},"w15":{"type":"youtube","id":"uM5IKhPwjGA"},"w16":{"type":"youtube","id":"IRsXLmj92-o"},"w17":{"type":"youtube","id":"L45t1x2V0zI"},"w19":{"type":"youtube","id":"NXBxNBenUpc"},"w21":{"type":"youtube","id":"Mf-LCz-mlhA"},"w22":{"type":"youtube","id":"zje71Ag2n2g","start":7294},"w24":{"type":"youtube","id":"yn2eSxk7RdE"},"w27":{"type":"youtube","id":"IMt12HpPIB4"}};
+const stage=document.querySelector("#stage"),wrap=document.querySelector("#stage-wrap"),groupRoot=document.querySelector("#groups"),artRoot=document.querySelector("#artworks"),svg=document.querySelector("#connections"),dialog=document.querySelector("#detail"),reset=document.querySelector("#reset-layout");
+const groupNames=["personal work","client work","live"],NS="http://www.w3.org/2000/svg";
+const ROW_END=812,ROW_LEFT=146,ROW_H=24;
+let STAGE_W=1280,STAGE_H=1000,fieldLeft=600,fieldTop=100,stacked=false,initialized=false,resizeUntil=0,layoutDirty=false;
+let area=entries.reduce((v,e)=>v+e.w*e.h,0),maxArtWidth=Math.max(...entries.map(e=>e.w));
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const mobile={matches:false},reduceMotion=matchMedia("(prefers-reduced-motion: reduce)");
+const states=new Map(),byId=new Map(entries.map(e=>[e.id,e]));
+let scale=1,hoverId=null,selectedId=null,drag=null,raf=0;
+let physicsRAF=0,physicsLast=0,motionUntil=0;
+const FRICTION=4.4,MAX_SPEED=620,RESTITUTION=.22;
+const DRIFT_RADIUS=7,DRIFT_INTERVAL=1000/30;
+let driftRAF=0,driftLast=0;
+function nextDriftTarget(s){
+  const angle=Math.random()*Math.PI*2,r=DRIFT_RADIUS*Math.sqrt(Math.random());
+  s.driftFromX=s.driftX;s.driftFromY=s.driftY;
+  s.driftToX=Math.cos(angle)*r;s.driftToY=Math.sin(angle)*r;
+  s.driftElapsed=0;s.driftDuration=1750+Math.random()*2250;
+}
+function driftTick(now){
+  driftRAF=0;
+  if(mobile.matches||reduceMotion.matches)return;
+  const dt=driftLast?now-driftLast:DRIFT_INTERVAL;
+  if(dt>=DRIFT_INTERVAL){
+    driftLast=now;
+    if(!drag&&!physicsRAF&&!dialog.open&&!document.hidden){
+      for(const s of states.values()){
+        // Keep the hovered image steady enough to select.
+        if(hoverId===s.e.id)continue;
+        s.driftElapsed+=Math.min(dt,80);
+        if(s.driftElapsed>=s.driftDuration)nextDriftTarget(s);
+        const t=s.driftElapsed/s.driftDuration,u=t*t*(3-2*t);
+        s.driftX=s.driftFromX+(s.driftToX-s.driftFromX)*u;
+        s.driftY=s.driftFromY+(s.driftToY-s.driftFromY)*u;
+        place(s);updateLine(s);
+      }
+    }
+  }
+  driftRAF=requestAnimationFrame(driftTick);
+}
+function syncDrift(){
+  if(mobile.matches||reduceMotion.matches){
+    if(driftRAF)cancelAnimationFrame(driftRAF);
+    driftRAF=0;driftLast=0;
+    for(const s of states.values()){
+      s.driftX=s.driftY=0;nextDriftTarget(s);place(s);updateLine(s);
+    }
+  }else if(!driftRAF){
+    driftLast=0;driftRAF=requestAnimationFrame(driftTick);
+  }
+}
+function el(tag,cls,content){
+  const n=document.createElement(tag);if(cls)n.className=cls;if(content!==undefined)n.textContent=content;return n;
+}
+function svgEl(name){return document.createElementNS(NS,name)}
+function img(e,decorative=false){const n=el("img");n.src=e.image;n.alt=decorative?"":e.title;n.draggable=false;return n}
+function activate(id){
+  hoverId=id;refreshActive();
+}
+function refreshActive(){
+  const active=drag?.id||selectedId||hoverId;
+  stage.classList.toggle("drag-mode",!!drag?.moved);
+  for(const [id,s] of states){
+    const focused=active===id;
+    for(const node of [s.entry,s.art,s.edge]){
+      node.classList.toggle("active",focused);
+      node.classList.toggle("dim",!!active&&!focused);
+    }
+    s.edge.style.opacity=active&&!focused?".23":"1";
+
+  }
+}
+function wireHighlight(node,id){
+  node.addEventListener("pointerenter",ev=>{if(ev.pointerType!=="touch"&&!drag&&!dialog.open)activate(id)});
+  node.addEventListener("pointerleave",()=>{if(!drag&&hoverId===id)activate(null)});
+  node.addEventListener("focus",()=>{if(!dialog.open)activate(id)});
+  node.addEventListener("blur",()=>{if(hoverId===id)activate(null)});
+}
+function prepare(){
+  for(const name of groupNames){
+    const rows=entries.filter(e=>e.group===name);if(!rows.length)continue;
+    const section=el("section","group"),heading=el("div","group-heading"),h=el("h2","",name);
+    const headingId="heading-"+name.replace(/ /g,"-");h.id=headingId;section.setAttribute("aria-labelledby",headingId);
+    heading.style.top=(rows[0].rowY+1)+"px";heading.append(h,el("span","count",String(rows.length)));section.append(heading);
+    for(const e of rows){
+      const entry=el("article","entry"),date=el("time","entry-date",e.date),label=el("button","entry-label"),title=el("span","entry-title",e.title),tags=el("span","entry-tags",e.tags.join(" / "));
+      entry.style.top=e.rowY+"px";date.dateTime="2025-"+e.date.replace(".","-");
+      label.type="button";label.append(title);if(e.tags.length)label.append(tags);
+      label.setAttribute("aria-label",e.date+" "+e.title+" 詳細を表示");
+      const thumb=el("button","mobile-art");thumb.type="button";thumb.setAttribute("aria-label",e.title+" 詳細を表示");thumb.append(img(e,true));
+      entry.append(date,label,thumb);section.append(entry);
+      const art=el("button","artwork");art.type="button";art.setAttribute("aria-label",e.title+" 詳細を表示・ドラッグで移動");art.append(img(e,true));artRoot.append(art);
+      const edge=svgEl("g"),path=svgEl("path"),hit=svgEl("path"),corner=svgEl("circle"),port=svgEl("circle");
+      edge.classList.add("edge");path.classList.add("edge-line");hit.classList.add("edge-hit");hit.setAttribute("aria-hidden","true");
+      corner.setAttribute("r","1.25");port.setAttribute("r","1.4");edge.append(path,hit,corner,port);svg.append(edge);
+      const state={e,entry,label,art,edge,path,hit,corner,port,x:e.x,y:e.y,vx:0,vy:0,mass:Math.max(.7,Math.min(2,e.w*e.h/7500)),driftX:0,driftY:0};
+      Object.assign(art.style,{width:e.w+"px",height:e.h+"px"});
+      nextDriftTarget(state);states.set(e.id,state);place(state);
+      // The full row, including its date and blank areas, is selectable.
+      [entry,art,hit].forEach(node=>wireHighlight(node,e.id));
+      for(const node of [label,thumb]){
+        node.addEventListener("focus",()=>{if(!dialog.open)activate(e.id)});
+        node.addEventListener("blur",()=>{if(hoverId===e.id&&!entry.matches(":hover"))activate(null)});
+      }
+      entry.addEventListener("click",()=>openDetail(e.id));
+      hit.addEventListener("click",()=>openDetail(e.id));
+      art.addEventListener("click",ev=>{
+        if(state.ignoreClick){state.ignoreClick=false;ev.preventDefault();return}
+        openDetail(e.id);
+      });
+      art.addEventListener("pointerdown",ev=>beginDrag(ev,state));
+    }
+    groupRoot.append(section);
+  }
+}
+function place(s){
+  const b=bounds(s);
+  s.renderX=clamp(s.x+s.driftX,b.minX,b.maxX);
+  s.renderY=clamp(s.y+s.driftY,b.minY,b.maxY);
+  Object.assign(s.art.style,{left:s.renderX+"px",top:s.renderY+"px"});
+}
+function measureLineAnchor(s){
+  const base=stage.getBoundingClientRect(),l=s.label.getBoundingClientRect();
+  s.anchorX=(l.right-base.left)/scale+9;s.anchorY=(l.top+l.height/2-base.top)/scale;
+}
+function updateLine(s){
+  if(stacked)return;
+  if(s.anchorX===undefined)measureLineAnchor(s);
+  const x=s.anchorX,y=s.anchorY;
+  const endX=s.renderX??s.x,endY=(s.renderY??s.y)+s.e.h/2;
+  const bendX=Math.max(x+2,Math.min(fieldLeft-14+s.e.nb*85,endX-6));
+  s.path.setAttribute("d",`M ${x} ${y} H ${bendX} L ${endX} ${endY}`);
+  // Match the full 25.5px row interval, leaving category gaps intact.
+  const rowTop=s.e.rowY,rowBottom=rowTop+ROW_H;
+  s.hit.setAttribute("d",`M ${ROW_LEFT} ${rowTop} H ${bendX} V ${rowBottom} H ${ROW_LEFT} Z`);
+  s.corner.setAttribute("cx",bendX);s.corner.setAttribute("cy",y);
+  const d=Math.hypot(endX-bendX,endY-y)||1;
+  s.port.setAttribute("cx",endX-3.5*(endX-bendX)/d);s.port.setAttribute("cy",endY-3.5*(endY-y)/d);
+}
+function updateAll(){
+  cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{if(!mobile.matches){for(const s of states.values())measureLineAnchor(s);for(const s of states.values())updateLine(s)}});
+}
+function bounds(s){
+  return {minX:fieldLeft,maxX:Math.max(fieldLeft,STAGE_W-24-s.e.w),minY:fieldTop,maxY:Math.max(fieldTop,STAGE_H-30-s.e.h)};
+}
+function target(s){
+  const b=bounds(s);
+  return {x:b.minX+s.e.nx*(b.maxX-b.minX),y:b.minY+s.e.ny*(b.maxY-b.minY)};
+}
+function fit(){
+  const oldW=STAGE_W,oldH=STAGE_H,oldStack=stacked,oldLeft=fieldLeft,oldTop=fieldTop;
+  STAGE_W=Math.max(280,wrap.clientWidth);
+  // Narrow windows use a single-column list, then the same full-sized floating artwork field.
+  stacked=STAGE_W<900;stage.classList.toggle("stacked",stacked);
+  stage.style.width=STAGE_W+"px";
+  fieldLeft=stacked?20:Math.max(530,Math.ceil(Math.max(...[...states.values()].map(s=>s.label.getBoundingClientRect().right-stage.getBoundingClientRect().left)))+30);
+  fieldLeft=Math.min(fieldLeft,STAGE_W-maxArtWidth-40);
+  // On the stacked layout flow rows normally: wrap long titles and retain fixed type.
+  fieldTop=stacked?Math.ceil(groupRoot.getBoundingClientRect().bottom-stage.getBoundingClientRect().top)+24:100;
+  const free=Math.max(maxArtWidth,STAGE_W-fieldLeft-24);
+  const required=fieldTop+Math.ceil(area/(free*.52))+45;
+  STAGE_H=Math.max(stacked?fieldTop+350:ROW_END+44,window.innerHeight,required);
+  stage.style.height=STAGE_H+"px";wrap.style.height=STAGE_H+"px";
+  for(const s of states.values())measureLineAnchor(s);
+  if(!initialized||oldStack!==stacked||reduceMotion.matches){
+    stopPhysics();for(const s of states.values()){const t=target(s);s.x=t.x;s.y=t.y;s.vx=s.vy=0;}
+    initialized=true;
+    // Relax the initial overlaps before the first paint.
+    for(let n=0;n<32;n++)stepPhysics(1/60);
+    for(const s of states.values()){s.vx=s.vy=0;place(s);updateLine(s);}
+  }else if(Math.abs(oldW-STAGE_W)>.5||Math.abs(oldH-STAGE_H)>.5||Math.abs(oldLeft-fieldLeft)>.5||Math.abs(oldTop-fieldTop)>.5){
+    resizeUntil=performance.now()+2600;
+    for(const s of states.values())clampBody(s,true);
+    startPhysics();
+  }
+  updateAll();
+}
+function moved(){
+  reset.disabled=!layoutDirty;
+}
+function isHeld(s){return drag?.id===s.e.id&&drag.moved}
+function capVelocity(s,max=MAX_SPEED){const speed=Math.hypot(s.vx,s.vy);if(speed>max){s.vx*=max/speed;s.vy*=max/speed}}
+function clampBody(s,bounce=false){
+  const {minX,maxX,minY,maxY}=bounds(s);
+  // A moving wall pushes the bodies inward; the impulse is damped like ripples.
+  const wall=(p,v,min,max)=>{
+    if(p<min)return [Math.min(max,min+(bounce?Math.min((min-p)*.12,8):0)),bounce?Math.min(440,Math.max(0,-v*.46)+(min-p)*3):0];
+    if(p>max)return [Math.max(min,max-(bounce?Math.min((p-max)*.12,8):0)),bounce?-Math.min(440,Math.max(0,v*.46)+(p-max)*3):0];
+    return [p,v];
+  };
+  [s.x,s.vx]=wall(s.x,s.vx,minX,maxX);[s.y,s.vy]=wall(s.y,s.vy,minY,maxY);
+}
+// Artworks use soft rectangular contacts rather than hard packing. The smaller
+// side can overlap by about 12%, up to 12 design pixels, before a push occurs.
+function collide(a,b,dt){
+  const dx=b.x+b.e.w/2-a.x-a.e.w/2,dy=b.y+b.e.h/2-a.y-a.e.h/2;
+  const px=(a.e.w+b.e.w)/2-Math.abs(dx),py=(a.e.h+b.e.h)/2-Math.abs(dy);
+  const tolerance=Math.min(12,Math.max(5,.12*Math.min(a.e.w,a.e.h,b.e.w,b.e.h)));
+  if(px<=tolerance||py<=tolerance)return 0;
+  const penetration=Math.min(px,py)-tolerance;
+  let nx=0,ny=0;
+  if(px<py)nx=dx>=0?1:-1;else ny=dy>=0?1:-1;
+  const ia=isHeld(a)?0:1/a.mass,ib=isHeld(b)?0:1/b.mass,sum=ia+ib;
+  if(sum<=0)return penetration;
+  // Slide the bodies apart gently; the held image stays attached to the cursor.
+  const correction=Math.min(17,Math.max(0,penetration-.15)*.33)/sum;
+  a.x-=nx*correction*ia;a.y-=ny*correction*ia;
+  b.x+=nx*correction*ib;b.y+=ny*correction*ib;
+  // A moving body transfers some of its momentum to the other, like curling.
+  const rel=(b.vx-a.vx)*nx+(b.vy-a.vy)*ny;
+  if(rel<0){
+    const j=-(1+RESTITUTION)*rel/sum;
+    a.vx-=j*nx*ia;a.vy-=j*ny*ia;b.vx+=j*nx*ib;b.vy+=j*ny*ib;
+  }
+  // A small spring push keeps overlaps soft even when the cursor is slow.
+  const push=Math.min(90,penetration*10)*dt/sum;
+  a.vx-=push*nx*ia;a.vy-=push*ny*ia;b.vx+=push*nx*ib;b.vy+=push*ny*ib;
+  capVelocity(a);capVelocity(b);
+  if(!isHeld(a))clampBody(a,true);
+  if(!isHeld(b))clampBody(b,true);
+  return penetration;
+}
+function stepPhysics(dt){
+  const all=[...states.values()];let contact=0;
+  for(const s of all){
+    if(isHeld(s)){
+      if(performance.now()-drag.lastMove>80)s.vx=s.vy=0;
+      continue;
+    }
+    if(performance.now()<resizeUntil&&!drag){
+      const t=target(s);
+      // The expanding area gently pulls each artwork toward its relative position.
+      s.vx+=(t.x-s.x)*8*dt;s.vy+=(t.y-s.y)*8*dt;capVelocity(s);
+    }
+    s.x+=s.vx*dt;s.y+=s.vy*dt;
+    const friction=Math.exp(-FRICTION*dt);
+    s.vx*=friction;s.vy*=friction;
+    if(Math.hypot(s.vx,s.vy)<1.8)s.vx=s.vy=0;
+    clampBody(s,true);
+  }
+  for(let pass=0;pass<2;pass++){
+    contact=0;
+    for(let i=0;i<all.length;i++)for(let j=i+1;j<all.length;j++)
+      contact=Math.max(contact,collide(all[i],all[j],dt/2));
+  }
+  return contact>.45||all.some(s=>Math.hypot(s.vx,s.vy)>2);
+}
+function physicsTick(now){
+  physicsRAF=0;
+  if(mobile.matches){stopPhysics();return}
+  const dt=physicsLast?Math.max(.001,Math.min(.035,(now-physicsLast)/1000)):1/60;physicsLast=now;
+  const running=stepPhysics(dt);
+  for(const s of states.values()){place(s);updateLine(s)}
+  moved();
+  if(drag?.moved||now<resizeUntil||running&&now<motionUntil)physicsRAF=requestAnimationFrame(physicsTick);
+  else {physicsLast=0;for(const s of states.values())if(!isHeld(s))s.vx=s.vy=0}
+}
+function startPhysics(){
+  if(mobile.matches)return;
+  motionUntil=performance.now()+3200;
+  if(!physicsRAF){physicsLast=0;physicsRAF=requestAnimationFrame(physicsTick)}
+}
+function stopPhysics(){
+  if(physicsRAF)cancelAnimationFrame(physicsRAF);
+  physicsRAF=0;physicsLast=0;motionUntil=0;resizeUntil=0;
+  for(const s of states.values())s.vx=s.vy=0;
+}
+function beginDrag(ev,s){
+  if(mobile.matches||ev.button!==0||drag)return;
+  const now=performance.now();
+  s.vx=s.vy=0;
+  drag={id:s.e.id,pointerId:ev.pointerId,startX:ev.clientX,startY:ev.clientY,x:s.x,y:s.y,lastX:s.x,lastY:s.y,lastT:now,lastMove:now,moved:false};
+  s.art.setPointerCapture(ev.pointerId);
+}
+function dragMove(ev){
+  if(!drag||ev.pointerId!==drag.pointerId)return;
+  const s=states.get(drag.id),dx=(ev.clientX-drag.startX)/scale,dy=(ev.clientY-drag.startY)/scale;
+  if(!drag.moved&&Math.hypot(dx,dy)<4)return;
+  if(!drag.moved){drag.moved=true;s.art.classList.add("dragging");refreshActive()}
+  ev.preventDefault();
+  const now=performance.now(),dt=Math.max(.008,Math.min(.12,(now-drag.lastT)/1000));
+  s.x=drag.x+dx;s.y=drag.y+dy;clampBody(s,false);
+  const vx=(s.x-drag.lastX)/dt,vy=(s.y-drag.lastY)/dt;
+  s.vx=s.vx*.40+vx*.60;s.vy=s.vy*.40+vy*.60;capVelocity(s);
+  drag.lastX=s.x;drag.lastY=s.y;drag.lastT=now;drag.lastMove=now;
+  layoutDirty=true;place(s);updateLine(s);moved();startPhysics();
+}
+function endDrag(ev){
+  if(!drag||ev.pointerId!==drag.pointerId)return;
+  const s=states.get(drag.id),wasMoved=drag.moved;
+  const pause=Math.max(0,performance.now()-drag.lastMove);drag=null;
+  s.art.classList.remove("dragging");
+  if(wasMoved){
+    s.ignoreClick=true;setTimeout(()=>{s.ignoreClick=false},250);hoverId=null;
+    const retain=(ev.type==="pointercancel"||reduceMotion.matches)?0:Math.exp(-Math.max(0,pause-30)/120);
+    s.vx*=retain;s.vy*=retain;capVelocity(s,520);startPhysics();
+  }
+  refreshActive();moved();
+}
+function setDetailMedia(id){
+  const root=document.querySelector("#detail-media");
+  root.replaceChildren();
+  root.hidden=true;
+  const m=entryMedia[id];if(!m)return;
+  const frame=el("iframe","detail-player player-"+m.type);
+  const e=byId.get(id);
+  frame.title=(m.type==="youtube"?"YouTube":"SoundCloud")+" — "+e.title;
+  frame.referrerPolicy="strict-origin-when-cross-origin";
+  frame.allowFullscreen=true;
+  if(m.type==="youtube"){
+    const src=new URL("https://www.youtube-nocookie.com/embed/"+m.id);
+    src.searchParams.set("autoplay","0");
+    src.searchParams.set("rel","0");
+    if(m.start)src.searchParams.set("start",String(m.start));
+    frame.allow="encrypted-media; picture-in-picture; fullscreen";
+    frame.src=src.href;
+  }else{
+    const src=new URL("https://w.soundcloud.com/player/");
+    src.searchParams.set("url",m.url);
+    src.searchParams.set("auto_play","false");
+    src.searchParams.set("visual","false");
+    src.searchParams.set("color","#888888");
+    src.searchParams.set("show_comments","false");
+    src.searchParams.set("show_reposts","false");
+    frame.src=src.href;
+  }
+  root.append(frame);root.hidden=false;
+}
+function openDetail(id){
+  const e=byId.get(id);if(!e)return;selectedId=id;hoverId=null;refreshActive();
+  document.querySelector("#detail-meta").textContent=`2025.${e.date} / ${e.group}`;
+  const image=document.querySelector("#detail-image");image.src=e.image;image.alt=e.title;
+  document.querySelector("#detail-title").textContent=e.title;
+  setDetailMedia(id);
+  const tags=document.querySelector("#detail-tags");tags.textContent=e.tags.join(" / ");tags.hidden=!e.tags.length;
+  const text=document.querySelector("#detail-text");text.textContent=e.description;text.hidden=!e.description.trim();
+  const credits=document.querySelector("#detail-credits");credits.textContent=e.credits;credits.hidden=!e.credits.trim();
+  const link=document.querySelector("#detail-link");link.hidden=!/^https?:\/\//i.test(e.link);
+  if(!link.hidden){link.href=e.link;link.textContent=e.linkTitle||"link"}
+  if(!dialog.open)dialog.showModal();
+}
+document.addEventListener("pointermove",dragMove,{passive:false});document.addEventListener("pointerup",endDrag);document.addEventListener("pointercancel",endDrag);
+document.querySelector("#detail-close").addEventListener("click",()=>dialog.close());
+dialog.addEventListener("click",ev=>{if(ev.target===dialog){const r=dialog.getBoundingClientRect();if(ev.clientX<r.left||ev.clientX>r.right||ev.clientY<r.top||ev.clientY>r.bottom)dialog.close()}});
+dialog.addEventListener("close",()=>{const root=document.querySelector("#detail-media");root.replaceChildren();root.hidden=true;selectedId=null;hoverId=null;refreshActive()});
+reset.addEventListener("click",()=>{stopPhysics();drag=null;layoutDirty=false;resizeUntil=performance.now()+2000;for(const s of states.values())s.art.classList.remove("dragging");if(reduceMotion.matches){for(const s of states.values()){Object.assign(s,target(s));place(s);updateLine(s)}}else startPhysics();moved();activate(null)});
+prepare();fit();new ResizeObserver(fit).observe(wrap);
+const loadCovers=[...states.values()].map(s=>new Promise(resolve=>{
+  const im=s.art.querySelector('img');
+  const ready=()=>resolve(s);
+  if(im.complete)ready();else{im.addEventListener('load',ready,{once:true});im.addEventListener('error',ready,{once:true})}
+}));
+Promise.all(loadCovers).then(all=>{
+  for(const s of all){
+    const im=s.art.querySelector('img'),w=im.naturalWidth,h=im.naturalHeight;
+    if(w&&h){const f=s.e.nominal/Math.max(w,h);s.e.w=Math.round(w*f*100)/100;s.e.h=Math.round(h*f*100)/100;
+      s.mass=Math.max(.7,Math.min(2,s.e.w*s.e.h/7500));Object.assign(s.art.style,{width:s.e.w+'px',height:s.e.h+'px'})}
+  }
+  area=entries.reduce((v,e)=>v+e.w*e.h,0);maxArtWidth=Math.max(...entries.map(e=>e.w));
+  initialized=false;fit();
+});
+window.addEventListener("resize",fit);
+reduceMotion.addEventListener("change",syncDrift);syncDrift();
+window.addEventListener("load",updateAll);
+if(document.fonts)document.fonts.ready.then(fit);
+</script>
+</body>
+</html>
