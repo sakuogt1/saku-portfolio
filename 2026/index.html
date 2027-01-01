@@ -64,7 +64,12 @@ dialog::backdrop{background:rgba(30,30,30,.25);backdrop-filter:blur(2px)}
 .detail-close{font-size:15px;color:var(--ink);padding:5px 0 5px 12px}
 .detail-close:hover{text-decoration:underline;text-underline-offset:3px}
 .detail-content{display:grid;grid-template-columns:minmax(140px,.9fr) minmax(0,1fr);gap:24px;align-items:start}
+.detail-visual{min-width:0;display:flex;flex-direction:column;gap:14px}
 .detail-image{width:100%;max-height:430px;object-fit:contain;object-position:top;border-radius:3px}
+.detail-media{width:100%;min-width:0}
+.detail-player{display:block;width:100%;border:0;background:transparent}
+.player-youtube{aspect-ratio:16/9;min-height:200px}
+.player-soundcloud{height:166px}
 .detail-title{font-weight:400;font-size:22px;line-height:1.4;margin:0 0 8px;white-space:normal}
 .detail-tags{color:var(--muted);font-size:12px;margin:0 0 16px}
 .detail-text,.detail-credits{font-size:13px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 16px}
@@ -115,7 +120,10 @@ dialog::backdrop{background:rgba(30,30,30,.25);backdrop-filter:blur(2px)}
 <dialog id="detail" aria-labelledby="detail-title">
   <div class="detail-top"><span id="detail-meta"></span><button type="button" id="detail-close" class="detail-close" aria-label="Close details">close ×</button></div>
   <div class="detail-content">
-    <img id="detail-image" class="detail-image" alt="">
+    <div class="detail-visual">
+      <img id="detail-image" class="detail-image" alt="">
+      <div id="detail-media" class="detail-media" hidden></div>
+    </div>
     <div>
       <h2 id="detail-title" class="detail-title"></h2>
       <p id="detail-tags" class="detail-tags"></p>
@@ -129,6 +137,7 @@ dialog::backdrop{background:rgba(30,30,30,.25);backdrop-filter:blur(2px)}
 <script>
 "use strict";
 const entries=JSON.parse(document.querySelector("#portfolio-data").textContent);
+const entryMedia={"w01":{"type":"soundcloud","url":"https://soundcloud.com/sakuogt/longnightremix"},"w02":{"type":"soundcloud","url":"https://soundcloud.com/sakuogt/connected-world-saku-remix"},"w03":{"type":"soundcloud","url":"https://soundcloud.com/sakuogt/visible-saku-remix"},"w04":{"type":"youtube","id":"G7JDjpDqerg"},"w08":{"type":"youtube","id":"ubn7tqrId7g"},"w09":{"type":"youtube","id":"FpH-H0mvkrw"},"w11":{"type":"youtube","id":"-1lOyRvFigU"},"w12":{"type":"soundcloud","url":"https://soundcloud.com/satasuko/moonlit-park"},"w13":{"type":"soundcloud","url":"https://soundcloud.com/relattice/relattice-xfd"},"w14":{"type":"youtube","id":"WGoBQggopyA"},"w15":{"type":"youtube","id":"arjx1SRJdTo"},"w16":{"type":"youtube","id":"ItsyK1yDkGc"},"w22":{"type":"youtube","id":"CKrKktIL0kw","start":3126},"w23":{"type":"youtube","id":"BG5uF7zDrNU"},"w25":{"type":"youtube","id":"bvYsyXCYf4M"},"w26":{"type":"youtube","id":"eJydM995bKQ"},"w27":{"type":"youtube","id":"vcOSUGWt8OY"},"w28":{"type":"youtube","id":"DNyEzH137N8"},"w32":{"type":"youtube","id":"WDlzWpQRKJA"},"w33":{"type":"youtube","id":"ijScgXBeJA8"},"w34":{"type":"youtube","id":"PsH1mvYfssw"}};
 const stage=document.querySelector("#stage"),wrap=document.querySelector("#stage-wrap"),groupRoot=document.querySelector("#groups"),artRoot=document.querySelector("#artworks"),svg=document.querySelector("#connections"),dialog=document.querySelector("#detail"),reset=document.querySelector("#reset-layout");
 const groupNames=["personal work","client work","live"],NS="http://www.w3.org/2000/svg",STAGE_W=1620,STAGE_H=1125;
 const mobile=matchMedia("(max-width:760px)"),reduceMotion=matchMedia("(prefers-reduced-motion: reduce)");
@@ -383,11 +392,41 @@ function endDrag(ev){
   }
   refreshActive();moved();
 }
+function setDetailMedia(id){
+  const root=document.querySelector("#detail-media");
+  root.replaceChildren();
+  root.hidden=true;
+  const m=entryMedia[id];if(!m)return;
+  const frame=el("iframe","detail-player player-"+m.type);
+  const e=byId.get(id);
+  frame.title=(m.type==="youtube"?"YouTube":"SoundCloud")+" — "+e.title;
+  frame.referrerPolicy="strict-origin-when-cross-origin";
+  frame.allowFullscreen=true;
+  if(m.type==="youtube"){
+    const src=new URL("https://www.youtube-nocookie.com/embed/"+m.id);
+    src.searchParams.set("autoplay","0");
+    src.searchParams.set("rel","0");
+    if(m.start)src.searchParams.set("start",String(m.start));
+    frame.allow="encrypted-media; picture-in-picture; fullscreen";
+    frame.src=src.href;
+  }else{
+    const src=new URL("https://w.soundcloud.com/player/");
+    src.searchParams.set("url",m.url);
+    src.searchParams.set("auto_play","false");
+    src.searchParams.set("visual","false");
+    src.searchParams.set("color","#888888");
+    src.searchParams.set("show_comments","false");
+    src.searchParams.set("show_reposts","false");
+    frame.src=src.href;
+  }
+  root.append(frame);root.hidden=false;
+}
 function openDetail(id){
   const e=byId.get(id);if(!e)return;selectedId=id;hoverId=null;refreshActive();
   document.querySelector("#detail-meta").textContent=`2026.${e.date} / ${e.group}`;
   const image=document.querySelector("#detail-image");image.src=e.image;image.alt=e.title;
   document.querySelector("#detail-title").textContent=e.title;
+  setDetailMedia(id);
   const tags=document.querySelector("#detail-tags");tags.textContent=e.tags.join(" / ");tags.hidden=!e.tags.length;
   const text=document.querySelector("#detail-text");text.textContent=e.description;text.hidden=!e.description.trim();
   const credits=document.querySelector("#detail-credits");credits.textContent=e.credits;credits.hidden=!e.credits.trim();
@@ -398,7 +437,7 @@ function openDetail(id){
 document.addEventListener("pointermove",dragMove,{passive:false});document.addEventListener("pointerup",endDrag);document.addEventListener("pointercancel",endDrag);
 document.querySelector("#detail-close").addEventListener("click",()=>dialog.close());
 dialog.addEventListener("click",ev=>{if(ev.target===dialog){const r=dialog.getBoundingClientRect();if(ev.clientX<r.left||ev.clientX>r.right||ev.clientY<r.top||ev.clientY>r.bottom)dialog.close()}});
-dialog.addEventListener("close",()=>{selectedId=null;hoverId=null;refreshActive()});
+dialog.addEventListener("close",()=>{const root=document.querySelector("#detail-media");root.replaceChildren();root.hidden=true;selectedId=null;hoverId=null;refreshActive()});
 reset.addEventListener("click",()=>{stopPhysics();drag=null;for(const s of states.values()){s.x=s.e.x;s.y=s.e.y;s.art.classList.remove("dragging");place(s)}updateAll();moved();activate(null)});
 prepare();fit();new ResizeObserver(fit).observe(wrap);
 mobile.addEventListener("change",()=>{fit();syncDrift()});
